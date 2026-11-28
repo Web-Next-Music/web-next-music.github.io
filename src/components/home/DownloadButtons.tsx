@@ -42,7 +42,6 @@ function PkgIcon() {
 	);
 }
 
-
 async function downloadViaBlob(url: string) {
 	const response = await fetch(url);
 	if (!response.ok) throw new Error(`Download failed: ${response.status}`);
@@ -152,7 +151,6 @@ export default function DownloadButtons({
 							href={btn.href}
 							aria-busy={downloading === btn.href}
 							onClick={async (e) => {
-
 								if (
 									btn.href === fallbackUrl ||
 									e.metaKey ||

@@ -61,13 +61,8 @@ export function MiniPlayerInner({ isHiddenMode }: { isHiddenMode: boolean }) {
 		};
 	}, [audioRef]);
 
-	const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
-		const rect = e.currentTarget.getBoundingClientRect();
-		const ratio = Math.max(
-			0,
-			Math.min(1, (e.clientX - rect.left) / rect.width),
-		);
-		if (duration) player?.seek(ratio * duration);
+	const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+		player?.seek(Number(e.target.value));
 	};
 
 	const fmt = (s: number) => {
@@ -95,18 +90,16 @@ export function MiniPlayerInner({ isHiddenMode }: { isHiddenMode: boolean }) {
 	if (!player || !nowPlaying) return null;
 	const { isPlaying, pause, resume, close } = player;
 
-	const pct = duration ? (progress / duration) * 100 : 0;
 	const trackId = nowPlaying.id;
 
 	return (
 		<div className={styles.bar}>
 			<div className={styles.innerLayout}>
 				<div className={styles.leftLayout}>
-					<div
+					<button
+						type="button"
 						className={styles.leftClickableLayout}
-						style={{
-							pointerEvents: isHiddenMode ? "none" : "auto",
-						}}
+						disabled={isHiddenMode}
 						onClick={() => {
 							if (trackId?.endsWith("-e")) {
 								router.push(`/track?key=${trackId}`);
@@ -146,7 +139,7 @@ export function MiniPlayerInner({ isHiddenMode }: { isHiddenMode: boolean }) {
 							<span className={styles.title}>{nowPlaying.title}</span>
 							<span className={styles.artist}>{nowPlaying.artist}</span>
 						</div>
-					</div>
+					</button>
 					{trackId && (
 						<LikeButton
 							compact
@@ -168,12 +161,17 @@ export function MiniPlayerInner({ isHiddenMode }: { isHiddenMode: boolean }) {
 				</div>
 
 				<span className={styles.timeSingle}>{fmt(progress)}</span>
-				<div className={styles.progressWrapLayout} onClick={handleSeek}>
-					<div
-						className={styles.progressFillLayout}
-						style={{ width: `${pct}%` }}
-					/>
-				</div>
+				<input
+					type="range"
+					className={styles.progressRangeLayout}
+					min={0}
+					max={duration || 0}
+					step={0.1}
+					value={Math.min(progress, duration || 0)}
+					onChange={handleSeek}
+					aria-label="Playback position"
+					aria-valuetext={`${fmt(progress)} of ${fmt(duration)}`}
+				/>
 				<span className={styles.timeSingle}>{fmt(duration)}</span>
 
 				<button

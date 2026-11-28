@@ -23,9 +23,9 @@ export async function getProfileVisibility(userId: string) {
 	if (error) throw error;
 	return (
 		data ?? {
-			public_liked_tracks: true,
-			public_playlists: true,
-			show_account_links: true,
+			public_liked_tracks: false,
+			public_playlists: false,
+			show_account_links: false,
 		}
 	);
 }
@@ -41,7 +41,7 @@ export async function getProfileLikesVisibility(
 		.eq("user_id", userId)
 		.maybeSingle();
 	if (error) throw error;
-	return data?.public_liked_tracks !== false;
+	return data?.public_liked_tracks === true;
 }
 
 export async function saveProfileLikesVisibility(
@@ -70,7 +70,7 @@ export async function getProfilePlaylistsVisibility(
 		.eq("user_id", userId)
 		.maybeSingle();
 	if (error) throw error;
-	return data?.public_playlists !== false;
+	return data?.public_playlists === true;
 }
 
 export async function saveProfilePlaylistsVisibility(
@@ -99,7 +99,7 @@ export async function getProfileAccountLinksVisibility(
 		.eq("user_id", userId)
 		.maybeSingle();
 	if (error) throw error;
-	return data?.show_account_links !== false;
+	return data?.show_account_links === true;
 }
 
 export async function saveProfileAccountLinksVisibility(

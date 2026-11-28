@@ -41,14 +41,19 @@ export default function LikeButton({ target, className, compact }: Props) {
 		let cancelled = false;
 		async function load() {
 			setLoading(true);
-			const [cnt, isLiked] = await Promise.all([
-				getLikeCount(table, id),
-				user ? getUserLiked(table, id, user.id) : Promise.resolve(false),
-			]);
-			if (!cancelled) {
-				setCount(cnt);
-				setIndividualLiked(isLiked);
-				setLoading(false);
+			try {
+				const [cnt, isLiked] = await Promise.all([
+					getLikeCount(table, id),
+					user ? getUserLiked(table, id, user.id) : Promise.resolve(false),
+				]);
+				if (!cancelled) {
+					setCount(cnt);
+					setIndividualLiked(isLiked);
+				}
+			} catch (error) {
+				console.error("[likes] load error:", error);
+			} finally {
+				if (!cancelled) setLoading(false);
 			}
 		}
 		load();

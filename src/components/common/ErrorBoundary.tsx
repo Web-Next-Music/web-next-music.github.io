@@ -22,7 +22,6 @@ export class ErrorBoundary extends Component<Props, State> {
 	render() {
 		if (this.state.error) {
 			if (this.props.fallback) return this.props.fallback;
-			const msg = this.state.error.message || String(this.state.error);
 			return (
 				<div className={styles.page}>
 					<div className={styles.header}>
@@ -52,8 +51,14 @@ export class ErrorBoundary extends Component<Props, State> {
 							<circle cx="36" cy="52" r="3.5" fill="currentColor" />
 						</svg>
 						<span className={styles.title}>Something went wrong</span>
+						<button
+							type="button"
+							className={styles.retryButton}
+							onClick={() => this.setState({ error: null })}
+						>
+							Try again
+						</button>
 					</div>
-					<pre className={styles.errorBlockLayout}>{msg}</pre>
 				</div>
 			);
 		}

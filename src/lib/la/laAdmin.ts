@@ -47,8 +47,20 @@ function serverOrigin(
 	scheme: LaScheme,
 	server: string,
 	port?: string | number,
-): string {
-	return port ? `${scheme}://${server}:${port}` : `${scheme}://${server}`;
+): string | null {
+	const hostname = server.trim();
+	if (!hostname || /[/?#@\\]/.test(hostname)) return null;
+	const portValue = port === undefined || port === "" ? "" : String(port);
+	if (portValue && (!/^\d+$/.test(portValue) || Number(portValue) > 65535))
+		return null;
+	try {
+		const url = new URL(
+			`${scheme}://${hostname.includes(":") && !hostname.startsWith("[") ? `[${hostname}]` : hostname}${portValue ? `:${portValue}` : ""}`,
+		);
+		return url.origin;
+	} catch {
+		return null;
+	}
 }
 
 async function withSchemeFallback<T>(
@@ -65,10 +77,9 @@ async function withSchemeFallback<T>(
 		: [primary];
 
 	for (const scheme of order) {
-		const data = await fetchJson<T>(
-			`${serverOrigin(scheme, server, port)}${path}`,
-			init,
-		);
+		const origin = serverOrigin(scheme, server, port);
+		if (!origin) return null;
+		const data = await fetchJson<T>(`${origin}${path}`, init);
 		if (data) return { data, scheme };
 	}
 	return null;
@@ -92,14 +103,14 @@ export function fetchLaSettings(
 	server: string,
 	port: string | number | undefined,
 	token: string,
-	preferred?: LaScheme,
+	_preferred?: LaScheme,
 ): Promise<LaResult<LaSettingsView> | null> {
 	return withSchemeFallback<LaSettingsView>(
 		server,
 		port,
 		"/api/settings",
 		{ headers: { Authorization: `Bearer ${token}` } },
-		preferred,
+		"https",
 		false,
 	);
 }
@@ -109,7 +120,7 @@ export function updateLaSettings(
 	port: string | number | undefined,
 	token: string,
 	patch: LaSettingsPatch,
-	preferred?: LaScheme,
+	_preferred?: LaScheme,
 ): Promise<LaResult<LaSettingsView> | null> {
 	return withSchemeFallback<LaSettingsView>(
 		server,
@@ -123,7 +134,7 @@ export function updateLaSettings(
 			},
 			body: JSON.stringify(patch),
 		},
-		preferred,
+		"https",
 		false,
 	);
 }

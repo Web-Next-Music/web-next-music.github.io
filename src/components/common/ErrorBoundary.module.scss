@@ -27,6 +27,15 @@
 	color: var(--text);
 }
 
+.retryButton {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: 0.5rem 0.75rem;
+	background: var(--surface);
+	color: var(--text);
+	cursor: pointer;
+}
+
 .errorBlock {
 	background: var(--surface);
 	border: 1px solid var(--border);

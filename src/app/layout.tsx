@@ -1,11 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-	Montserrat,
-	Nunito,
-	Quicksand,
-	Space_Mono,
-	Syne,
-} from "next/font/google";
+import { Montserrat, Nunito, Quicksand, Syne } from "next/font/google";
 import { Suspense } from "react";
 import { ThemeProvider } from "@/lib/theme";
 import { PlayerProvider } from "@/lib/miniplayer";
@@ -27,7 +21,7 @@ export const metadata: Metadata = {
 		title: "Next Music",
 		description:
 			"Web client for Yandex Music with support for themes, addons, Discord Rich Presence (RPC) and OBS widget",
-		images: ["/ui/preview.png"],
+		images: ["/preview.webp"],
 		type: "website",
 	},
 };
@@ -73,14 +67,6 @@ const quicksand = Quicksand({
 	display: "swap",
 });
 
-const spaceMono = Space_Mono({
-	subsets: ["latin"],
-	weight: ["400", "700"],
-	style: ["normal", "italic"],
-	variable: "--font-space-mono",
-	display: "swap",
-});
-
 const montserrat = Montserrat({
 	subsets: ["latin", "cyrillic"],
 	weight: ["400", "500", "700"],
@@ -101,7 +87,7 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={`${nunito.variable} ${quicksand.variable} ${syne.variable} ${spaceMono.variable} ${montserrat.variable}`}
+			className={`${nunito.variable} ${quicksand.variable} ${syne.variable} ${montserrat.variable}`}
 			suppressHydrationWarning
 		>
 			<body suppressHydrationWarning>

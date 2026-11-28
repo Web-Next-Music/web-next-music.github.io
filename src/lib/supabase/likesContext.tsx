@@ -45,17 +45,19 @@ export function LikesProvider({ children }: { children: ReactNode }) {
 	const pendingTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(
 		new Map(),
 	);
+	const generationRef = useRef(0);
+	const activeUserIdRef = useRef<string | undefined>(userId);
 
 	useEffect(() => {
-		if (!userId) {
-			for (const timer of pendingTimersRef.current.values())
-				clearTimeout(timer);
-			pendingTimersRef.current.clear();
-			committedIdsRef.current.clear();
-			setLikedTrackIds(new Set());
-			setLikedMeta(new Map());
-			return;
-		}
+		const generation = ++generationRef.current;
+		activeUserIdRef.current = userId;
+		for (const timer of pendingTimersRef.current.values()) clearTimeout(timer);
+		pendingTimersRef.current.clear();
+		committedIdsRef.current.clear();
+		setLikedTrackIds(new Set());
+		setLikedMeta(new Map());
+
+		if (!userId) return;
 		const sb = getSupabase();
 		if (!sb) return;
 		const controller = new AbortController();
@@ -66,9 +68,11 @@ export function LikesProvider({ children }: { children: ReactNode }) {
 			.order("id", { ascending: false })
 			.abortSignal(controller.signal)
 			.then(({ data, error }) => {
+				if (controller.signal.aborted || generation !== generationRef.current)
+					return;
 				if (error) {
-					if (controller.signal.aborted) return;
 					console.error("[likes] load error:", error.message);
+					return;
 				}
 				if (data) {
 					const ids = new Set(data.map((r) => r.track_id as string));
@@ -140,10 +144,16 @@ export function LikesProvider({ children }: { children: ReactNode }) {
 			// Capture data for the debounced DB write
 			const capturedMeta = meta;
 			const capturedLikedMeta = likedMeta;
-			const userId = user.id;
+			const targetUserId = user.id;
+			const generation = generationRef.current;
 
 			const timer = setTimeout(async () => {
 				pendingTimersRef.current.delete(trackId);
+				if (
+					generation !== generationRef.current ||
+					activeUserIdRef.current !== targetUserId
+				)
+					return;
 
 				// Remove stale duplicate likes before inserting a new one
 				if (willBeLiked && (capturedMeta?.title || capturedMeta?.artist)) {
@@ -162,8 +172,9 @@ export function LikesProvider({ children }: { children: ReactNode }) {
 						await sb
 							.from("track_likes")
 							.delete()
-							.eq("user_id", userId)
+							.eq("user_id", targetUserId)
 							.in("track_id", staleIds);
+						if (generation !== generationRef.current) return;
 						setLikedTrackIds((prev) => {
 							const next = new Set(prev);
 							for (const id of staleIds) next.delete(id);
@@ -182,7 +193,7 @@ export function LikesProvider({ children }: { children: ReactNode }) {
 					? await sb.from("track_likes").upsert(
 							{
 								track_id: trackId,
-								user_id: userId,
+								user_id: targetUserId,
 								title: capturedMeta?.title ?? null,
 								artist: capturedMeta?.artist ?? null,
 								cover: capturedMeta?.cover ?? null,
@@ -194,7 +205,7 @@ export function LikesProvider({ children }: { children: ReactNode }) {
 							.from("track_likes")
 							.delete()
 							.eq("track_id", trackId)
-							.eq("user_id", userId);
+							.eq("user_id", targetUserId);
 
 				if (!error) {
 					if (willBeLiked) committedIdsRef.current.add(trackId);

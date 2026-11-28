@@ -117,7 +117,6 @@
 	embed,
 	object {
 		display: block;
-		vertical-align: middle;
 	}
 
 	img,
@@ -249,7 +248,6 @@
 		box-sizing: border-box;
 		margin: 0;
 		padding: 0;
-		user-select: none;
 		font-weight: 700;
 	}
 }
@@ -258,6 +256,17 @@ input,
 textarea,
 [contenteditable] {
 	user-select: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
 :root {
@@ -323,7 +332,6 @@ textarea,
 	/* Overlay shadow*/
 	--shadow-overlay:
 		0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
-
 }
 
 /* Data-theme attribute (set by ThemeProvider / user preference) */

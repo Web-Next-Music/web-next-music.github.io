@@ -178,6 +178,16 @@
 	justify-content: center;
 }
 
+.trackLinkLayout {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+	flex: 1;
+	color: inherit;
+	text-decoration-line: none;
+}
+
 .actionsLayout {
 	display: flex;
 	align-items: center;

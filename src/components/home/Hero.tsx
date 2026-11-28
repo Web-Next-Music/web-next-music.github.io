@@ -5,6 +5,7 @@ import styles from "./Hero.module.scss";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { marked } from "marked";
+import DOMPurify from "isomorphic-dompurify";
 import Modal from "@/components/ui/Modal";
 import FeatureVideoPlayer from "./FeatureVideoPlayer";
 import DownloadButtons from "./DownloadButtons";
@@ -30,10 +31,36 @@ export default function Hero() {
 				return response.text();
 			})
 			.then((markdown) => {
-				const document = new DOMParser().parseFromString(
-					marked.parse(markdown) as string,
-					"text/html",
-				);
+				const html = DOMPurify.sanitize(marked.parse(markdown) as string, {
+					ALLOWED_TAGS: [
+						"a",
+						"blockquote",
+						"br",
+						"code",
+						"del",
+						"details",
+						"div",
+						"em",
+						"h1",
+						"h2",
+						"h3",
+						"h4",
+						"h5",
+						"h6",
+						"hr",
+						"img",
+						"li",
+						"ol",
+						"p",
+						"pre",
+						"strong",
+						"summary",
+						"ul",
+					],
+					ALLOWED_ATTR: ["alt", "href", "src", "title"],
+					ALLOWED_URI_REGEXP: /^(?:https?:|mailto:)/i,
+				});
+				const document = new DOMParser().parseFromString(html, "text/html");
 				const parsedFeatures = Array.from(
 					document.querySelectorAll("details"),
 				).map((details) => {
@@ -96,12 +123,11 @@ export default function Hero() {
 				<div className={styles.heroRight}>
 					<div className={styles.previewWrapper}>
 						<Image
-							src="/preview.png"
+							src="/preview.webp"
 							alt="Next Music Client preview"
-							width={900}
-							height={580}
+							width={1486}
+							height={921}
 							className={styles.previewImg}
-							priority
 						/>
 					</div>
 				</div>

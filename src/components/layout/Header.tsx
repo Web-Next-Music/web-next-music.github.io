@@ -4,7 +4,7 @@ import styles from "./Header.module.scss";
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import AuthButton from "@/components/common/AuthButton";
 import Dropdown from "@/components/ui/Dropdown";
 import NavItem from "@/components/ui/NavItem";
@@ -12,8 +12,6 @@ import dropdownStyles from "@/components/ui/Dropdown.module.scss";
 import { config } from "@/lib/config";
 
 const JUNE = 5;
-
-let noticeCountryCheck: Promise<string | null> | undefined;
 
 export default function Header({
 	isHiddenMode = false,
@@ -40,9 +38,7 @@ export default function Header({
 	const [condemnedMode, setCondemnedMode] = useState<boolean>(
 		config.condemnedMode,
 	);
-	const [country, setCountry] = useState<string | null>(null);
 	const burgerRef = useRef<HTMLButtonElement>(null);
-	const router = useRouter();
 
 	useEffect(() => {
 		const now = new Date();
@@ -51,23 +47,6 @@ export default function Header({
 		);
 		setCondemnedMode(config.condemnedMode || now.getUTCMonth() === JUNE);
 	}, []);
-
-	useEffect(() => {
-		if (!condemnedMode) return;
-
-		noticeCountryCheck ??= fetch("https://www.diram1x.ru/cdn-cgi/trace")
-			.then((response) => (response.ok ? response.text() : ""))
-			.then((text) => text.match(/^loc=(.*)$/m)?.[1]?.trim() ?? null)
-			.catch(() => null);
-		let cancelled = false;
-		noticeCountryCheck.then((country) => {
-			if (!cancelled) setCountry(country);
-		});
-
-		return () => {
-			cancelled = true;
-		};
-	}, [condemnedMode]);
 
 	const closeMenu = () => setOpen(false);
 	const isActiveLink = (href: string) =>
@@ -79,13 +58,11 @@ export default function Header({
 		<>
 			<header className={styles.headerLayout}>
 				<div className={styles.headerWrapLayout}>
-					<div
+					<button
+						type="button"
 						className={styles.logoLayout}
-						onClick={!isHiddenMode ? () => router.push("/") : undefined}
-
-						style={{
-							pointerEvents: isHiddenMode ? "none" : "auto",
-						}}
+						disabled={isHiddenMode}
+						onClick={() => window.location.assign("/")}
 					>
 						<div className={styles.logoLayout}>
 							<div
@@ -104,7 +81,7 @@ export default function Header({
 						<div className={styles.logoText}>
 							{isHiddenMode ? "UGC Share" : "Next Music"}
 						</div>
-					</div>
+					</button>
 
 					<div className={styles.navWrap}>
 						<nav className={styles.navLayout} aria-label="Main navigation">
@@ -166,7 +143,7 @@ export default function Header({
 					</div>
 				</div>
 			</header>
-			{condemnedMode && country === "RU" && (
+			{condemnedMode && (
 				<aside className={styles.seasonalNotice} lang="ru">
 					«ЛГБТ признано экстремистской организацией и запрещено на территории
 					РФ»

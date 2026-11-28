@@ -30,6 +30,13 @@
 	font-size: 23px;
 	flex-shrink: 0;
 	cursor: pointer;
+	border: 0;
+	background: transparent;
+	text-align: left;
+
+	&:disabled {
+		cursor: default;
+	}
 }
 
 .logoText {
@@ -211,6 +218,13 @@
 	font-size: 23px;
 	flex-shrink: 0;
 	cursor: pointer;
+	border: 0;
+	background: transparent;
+	text-align: left;
+
+	&:disabled {
+		cursor: default;
+	}
 }
 
 .navLayout {

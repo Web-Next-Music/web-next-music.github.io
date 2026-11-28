@@ -52,11 +52,13 @@ export default function PublicProfileClient({
 		userId,
 		"details",
 		async () => {
-			const [stats, playlists, likes, visible] = await Promise.all([
-				getUserStats(userId),
-				getUserPinnedPlaylists(userId),
+			const [likes, visible] = await Promise.all([
 				getProfileLikesVisibility(userId),
 				getProfilePlaylistsVisibility(userId),
+			]);
+			const [stats, playlists] = await Promise.all([
+				likes || visible ? getUserStats(userId) : Promise.resolve(null),
+				getUserPinnedPlaylists(userId),
 			]);
 			return { stats, playlists, likes, visible };
 		},
@@ -254,44 +256,48 @@ export default function PublicProfileClient({
 						{!banned && <ProfileStatus text={profile.status ?? ""} />}
 						{stats && (
 							<div className={styles.headerStats}>
-								<div>
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										width="17"
-										height="15"
-										viewBox="0 0 24 24"
-										fill="currentColor"
-										stroke="currentColor"
-										strokeWidth="2"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									>
-										<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-									</svg>
-									<strong>{stats.likes}</strong>
-									<span>Liked tracks</span>
-								</div>
-								<div>
-									<svg
-										xmlns="http://www.w3.org/2000/svg"
-										width="17"
-										height="15"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="2"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									>
-										<path d="M16 5H3" />
-										<path d="M11 12H3" />
-										<path d="M11 19H3" />
-										<path d="M21 16V5" />
-										<circle cx="18" cy="16" r="3" />
-									</svg>
-									<strong>{stats.playlists}</strong>
-									<span>Playlists</span>
-								</div>
+								{showLikes && (
+									<div>
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											width="17"
+											height="15"
+											viewBox="0 0 24 24"
+											fill="currentColor"
+											stroke="currentColor"
+											strokeWidth="2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										>
+											<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+										</svg>
+										<strong>{stats.likes}</strong>
+										<span>Liked tracks</span>
+									</div>
+								)}
+								{showPlaylists && (
+									<div>
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											width="17"
+											height="15"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										>
+											<path d="M16 5H3" />
+											<path d="M11 12H3" />
+											<path d="M11 19H3" />
+											<path d="M21 16V5" />
+											<circle cx="18" cy="16" r="3" />
+										</svg>
+										<strong>{stats.playlists}</strong>
+										<span>Playlists</span>
+									</div>
+								)}
 							</div>
 						)}
 					</div>

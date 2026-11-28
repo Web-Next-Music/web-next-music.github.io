@@ -39,12 +39,34 @@ function downloadDirect(audioUrl: string) {
 	window.open(audioUrl, "_blank");
 }
 
+function isSafeProxyUrl(value: string): boolean {
+	try {
+		const url = new URL(value);
+		const host = url.hostname.toLowerCase();
+		return (
+			url.protocol === "https:" &&
+			!url.username &&
+			!url.password &&
+			!host.endsWith(".localhost") &&
+			host !== "localhost" &&
+			host !== "::1" &&
+			!/^127\./.test(host) &&
+			!/^10\./.test(host) &&
+			!/^192\.168\./.test(host) &&
+			!/^172\.(1[6-9]|2\d|3[01])\./.test(host)
+		);
+	} catch {
+		return false;
+	}
+}
+
 async function handleDownload(
 	audioUrl: string,
 	artist: string,
 	title: string,
 	cover?: string,
 ) {
+	if (!isSafeProxyUrl(audioUrl)) throw new Error("Unsupported audio URL");
 	const audioRes = await fetch(
 		`https://proxy.nm.diram1x.ru/?url=${encodeURIComponent(audioUrl)}`,
 	);
@@ -202,6 +224,8 @@ function TrackPageContent({
 		setExclusiveLoading(true);
 		const promise = (async () => {
 			try {
+				if (!isSafeProxyUrl(directUrl))
+					throw new Error("Unsupported audio URL");
 				const res = await fetch(
 					`https://proxy.nm.diram1x.ru/?url=${encodeURIComponent(directUrl)}`,
 					{ signal: controller.signal },

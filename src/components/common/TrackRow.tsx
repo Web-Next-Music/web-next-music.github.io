@@ -151,31 +151,30 @@ export default function TrackRow({
 	const href = buildHref(trackId, dbMeta);
 
 	return (
-		<TrackLink
-			href={href}
-			className={cx(styles.rowLayout, isThis && styles.rowActive)}
-		>
-			<span className={styles.num}>{index + 1}</span>
-			<div className={styles.coverLayout}>
-				{cover ? (
-					<Image
-						src={cover}
-						alt=""
-						width={40}
-						height={40}
-						className={styles.coverImgLayout}
-						loading="lazy"
-					/>
-				) : (
-					<div className={styles.coverPlaceholderLayout}>
-						<MusicIcon size={14} color="var(--muted)" />
-					</div>
-				)}
-			</div>
-			<div className={styles.info}>
-				<span className={styles.title}>{title}</span>
-				{artist && <span className={styles.artist}>{artist}</span>}
-			</div>
+		<div className={cx(styles.rowLayout, isThis && styles.rowActive)}>
+			<TrackLink href={href} className={styles.trackLinkLayout}>
+				<span className={styles.num}>{index + 1}</span>
+				<div className={styles.coverLayout}>
+					{cover ? (
+						<Image
+							src={cover}
+							alt=""
+							width={40}
+							height={40}
+							className={styles.coverImgLayout}
+							loading="lazy"
+						/>
+					) : (
+						<div className={styles.coverPlaceholderLayout}>
+							<MusicIcon size={14} color="var(--muted)" />
+						</div>
+					)}
+				</div>
+				<div className={styles.info}>
+					<span className={styles.title}>{title}</span>
+					{artist && <span className={styles.artist}>{artist}</span>}
+				</div>
+			</TrackLink>
 			<div
 				className={styles.actionsLayout}
 				onClick={(e) => {
@@ -222,6 +221,6 @@ export default function TrackRow({
 					dbMeta={dbMeta}
 				/>
 			</div>
-		</TrackLink>
+		</div>
 	);
 }

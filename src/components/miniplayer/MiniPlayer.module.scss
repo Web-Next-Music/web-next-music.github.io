@@ -86,6 +86,9 @@
 	align-items: center;
 	gap: 0.625rem;
 	cursor: pointer;
+	border: 0;
+	background: transparent;
+	text-align: left;
 	opacity: 100%;
 	transition: opacity 0.15s;
 }
@@ -134,6 +137,43 @@
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: var(--radius-xs);
+}
+
+.progressRangeLayout {
+	appearance: none;
+	flex: 1;
+	height: 1.25rem;
+	cursor: pointer;
+	accent-color: var(--accent);
+}
+
+.progressRangeLayout::-webkit-slider-runnable-track {
+	height: 0.1875rem;
+	border-radius: var(--radius-pill);
+	background: var(--surface2);
+}
+
+.progressRangeLayout::-webkit-slider-thumb {
+	appearance: none;
+	width: 0.75rem;
+	height: 0.75rem;
+	margin-top: -0.28125rem;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+.progressRangeLayout::-moz-range-track {
+	height: 0.1875rem;
+	border-radius: var(--radius-pill);
+	background: var(--surface2);
+}
+
+.progressRangeLayout::-moz-range-thumb {
+	width: 0.75rem;
+	height: 0.75rem;
+	border: 0;
+	border-radius: 50%;
+	background: var(--accent);
 }
 
 .progressWrapLayout {
