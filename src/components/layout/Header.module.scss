@@ -292,3 +292,20 @@
 .elementStyle span:nth-child(3) {
 	transform: translateY(-6px) rotate(-45deg);
 }
+
+.seasonalNotice {
+	position: fixed;
+	inset-inline-start: 0.75rem;
+	bottom: calc(
+		var(--mini-player-h, 0px) + 0.75rem + env(safe-area-inset-bottom)
+	);
+	z-index: var(--z-header);
+	max-width: min(22rem, calc(100% - 1.5rem));
+	padding: 0.625rem 0.75rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--bg);
+	color: var(--text);
+	font-size: 0.8125rem;
+	line-height: 1.45;
+}

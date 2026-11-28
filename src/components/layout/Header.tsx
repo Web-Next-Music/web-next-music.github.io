@@ -9,26 +9,11 @@ import AuthButton from "@/components/common/AuthButton";
 import Dropdown from "@/components/ui/Dropdown";
 import NavItem from "@/components/ui/NavItem";
 import dropdownStyles from "@/components/ui/Dropdown.module.scss";
+import { config } from "@/lib/config";
 
 const JUNE = 5;
 
-let seasonalLogoDecided = false;
-
-const seasonalLogoCheck =
-	typeof window === "undefined"
-		? null
-		: fetch("https://www.diram1x.ru/cdn-cgi/trace")
-				.then((r) => r.text())
-				.then((text) => {
-					const country = text.match(/^loc=(.*)$/m)?.[1]?.trim();
-					const ts = Number(text.match(/^ts=(.*)$/m)?.[1]);
-					const month = Number.isFinite(ts)
-						? new Date(ts * 1000).getUTCMonth()
-						: NaN;
-					seasonalLogoDecided = month === JUNE && !!country && country !== "RU";
-					return seasonalLogoDecided;
-				})
-				.catch(() => false);
+let noticeCountryCheck: Promise<string | null> | undefined;
 
 export default function Header({
 	isHiddenMode = false,
@@ -52,9 +37,10 @@ export default function Header({
 	const pathname = usePathname();
 	const [open, setOpen] = useState(false);
 	const [useGtaviLogo, setUseGtaviLogo] = useState(false);
-	const [useCondemnedLogo, setUseCondemnedLogo] = useState(
-		() => seasonalLogoDecided,
+	const [condemnedMode, setCondemnedMode] = useState<boolean>(
+		config.condemnedMode,
 	);
+	const [country, setCountry] = useState<string | null>(null);
 	const burgerRef = useRef<HTMLButtonElement>(null);
 	const router = useRouter();
 
@@ -63,15 +49,25 @@ export default function Header({
 		setUseGtaviLogo(
 			now.getMonth() === 10 && now.getDate() >= 19 && now.getDate() <= 26,
 		);
+		setCondemnedMode(config.condemnedMode || now.getUTCMonth() === JUNE);
+	}, []);
+
+	useEffect(() => {
+		if (!condemnedMode) return;
+
+		noticeCountryCheck ??= fetch("https://www.diram1x.ru/cdn-cgi/trace")
+			.then((response) => (response.ok ? response.text() : ""))
+			.then((text) => text.match(/^loc=(.*)$/m)?.[1]?.trim() ?? null)
+			.catch(() => null);
 		let cancelled = false;
-		seasonalLogoCheck?.then((decided) => {
-			if (!cancelled && decided) setUseCondemnedLogo(true);
+		noticeCountryCheck.then((country) => {
+			if (!cancelled) setCountry(country);
 		});
 
 		return () => {
 			cancelled = true;
 		};
-	}, []);
+	}, [condemnedMode]);
 
 	const closeMenu = () => setOpen(false);
 	const isActiveLink = (href: string) =>
@@ -97,10 +93,10 @@ export default function Header({
 								style={{
 									backgroundImage: isHiddenMode
 										? 'url("/icons/ugcShare.webp")'
-										: useGtaviLogo
-											? 'url("/icons/GTAVI.png")'
-											: useCondemnedLogo
-												? 'url("/icons/icon-256-condemned.png")'
+										: condemnedMode
+											? 'url("/icons/icon-256-condemned.png")'
+											: useGtaviLogo
+												? 'url("/icons/GTAVI.png")'
 												: 'url("/icons/icon-256.png")',
 								}}
 							/>
@@ -170,6 +166,12 @@ export default function Header({
 					</div>
 				</div>
 			</header>
+			{condemnedMode && country === "RU" && (
+				<aside className={styles.seasonalNotice} lang="ru">
+					«ЛГБТ признано экстремистской организацией и запрещено на территории
+					РФ»
+				</aside>
+			)}
 		</>
 	);
 }
