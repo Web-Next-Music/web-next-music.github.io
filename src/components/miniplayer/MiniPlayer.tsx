@@ -180,6 +180,11 @@ export function MiniPlayerInner({ isHiddenMode }: { isHiddenMode: boolean }) {
 					onChange={handleSeek}
 					aria-label="Playback position"
 					aria-valuetext={`${fmt(progress)} of ${fmt(duration)}`}
+					style={
+						{
+							"--progress": `${duration ? (progress / duration) * 100 : 0}%`,
+						} as React.CSSProperties
+					}
 				/>
 				<span className={styles.timeSingle}>{fmt(duration)}</span>
 

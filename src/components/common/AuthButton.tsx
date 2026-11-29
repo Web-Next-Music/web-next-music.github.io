@@ -1,8 +1,8 @@
 "use client";
 
 import {
-	DetectorIcon,
 	LogOutIcon,
+	Search,
 	StarIcon,
 	UserIcon,
 } from "@/components/icons";
@@ -143,7 +143,7 @@ export default function AuthButton() {
 					className={dropdownStyles.item}
 					onClick={closeDropdown}
 				>
-					<DetectorIcon
+					<Search
 						width="16"
 						height="16"
 						viewBox="0 0 24 24"

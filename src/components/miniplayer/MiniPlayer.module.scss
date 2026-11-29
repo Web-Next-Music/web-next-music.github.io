@@ -150,7 +150,13 @@
 .progressRangeLayout::-webkit-slider-runnable-track {
 	height: 0.1875rem;
 	border-radius: var(--radius-pill);
-	background: var(--surface2);
+	background: linear-gradient(
+		90deg,
+		var(--accent2) 0%,
+		var(--accent) var(--progress),
+		var(--surface2) var(--progress),
+		var(--surface2) 100%
+	);
 }
 
 .progressRangeLayout::-webkit-slider-thumb {
@@ -166,6 +172,12 @@
 	height: 0.1875rem;
 	border-radius: var(--radius-pill);
 	background: var(--surface2);
+}
+
+.progressRangeLayout::-moz-range-progress {
+	height: 0.1875rem;
+	border-radius: var(--radius-pill);
+	background: linear-gradient(90deg, var(--accent2), var(--accent));
 }
 
 .progressRangeLayout::-moz-range-thumb {

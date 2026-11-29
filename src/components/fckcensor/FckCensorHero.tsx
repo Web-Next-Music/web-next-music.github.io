@@ -89,7 +89,7 @@ export default function FckCensorHero() {
 					className={`${styles.fckCensorBtn} ${loading ? styles.fckCensorBtnLoading : ""}`}
 					aria-disabled={loading}
 				>
-					<ScriptIcon />
+					<ScriptIcon width={17} height={15} />
 					Install
 				</a>
 			</div>
