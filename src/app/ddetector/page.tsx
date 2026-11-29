@@ -19,8 +19,7 @@ export default function DDetectorPage() {
 			<main className={styles.page} aria-label="DDetector">
 				<div className={styles.content}>
 					<p>
-						Веб-версия DDetector больше недоступна. Продолжайте пользоваться
-						DDetector в отдельном приложении для Windows и Linux.
+						The web version of DDetector is no longer available. You can continue using DDetector through the standalone app for Windows and Linux
 					</p>
 					<DownloadButtons repository="Web-Next-Music/DDetector" />
 				</div>
