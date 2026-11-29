@@ -1,6 +1,6 @@
 "use client";
 
-import { Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Maximize2, Pause, Play, Volume2, VolumeX } from "@/components/icons";
 import { useRef, useState, type CSSProperties } from "react";
 import styles from "./FeatureVideoPlayer.module.scss";
 

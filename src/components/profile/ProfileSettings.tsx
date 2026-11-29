@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys, usePrivateQuery } from "@/lib/query";
-import { Heart, ListMusic, Link, Shield } from "lucide-react";
+import { Heart, ListMusic, Link, Shield } from "@/components/icons";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import Switch from "@/components/ui/Switch";

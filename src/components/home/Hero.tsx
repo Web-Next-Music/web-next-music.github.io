@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
+import { ChevronRightIcon } from "@/components/icons";
 import Modal from "@/components/ui/Modal";
 import FeatureVideoPlayer from "./FeatureVideoPlayer";
 import DownloadButtons from "./DownloadButtons";
@@ -144,7 +145,10 @@ export default function Hero() {
 								onClick={() => setSelectedFeature(feature)}
 							>
 								<span>{feature.title}</span>
-								<span className={styles.featureArrow} aria-hidden="true" />
+								<ChevronRightIcon
+									className={styles.featureArrow}
+									aria-hidden="true"
+								/>
 							</button>
 						))}
 					</div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { Check as CheckIcon, Plus as PlusIcon } from "lucide-react";
+import { Check as CheckIcon, Plus as PlusIcon } from "@/components/icons";
 import { useAuth } from "@/lib/auth";
 import {
 	addTrackToPlaylist,

@@ -1,8 +1,20 @@
 "use client";
 
+import {
+	BanIcon,
+	EditBioIcon,
+	HeartIcon,
+	LogoIcon,
+	ManageChevronIcon,
+	PlusIcon,
+	ProfileUserIcon,
+	SpinnerIcon,
+	StarIcon,
+	TracksIcon,
+} from "@/components/icons";
+
 import Image from "next/image";
-import LogoIcon from "@/components/common/LogoIcon";
-import { Settings, UserRound, Heart, ListMusic } from "lucide-react";
+import { Settings, UserRound, Heart, ListMusic } from "@/components/icons";
 import { useSearchParams } from "next/navigation";
 import { navigateProfile } from "@/lib/profile/navigation";
 
@@ -220,7 +232,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 					</aside>
 					<div className={styles.content}>
 						<div className={styles.banNotice}>
-							<svg
+							<BanIcon
 								width="17"
 								height="15"
 								viewBox="0 0 24 24"
@@ -229,10 +241,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 								strokeWidth="2"
 								strokeLinecap="round"
 								strokeLinejoin="round"
-							>
-								<circle cx="12" cy="12" r="10" />
-								<line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-							</svg>
+							/>
 							Your account has been banned
 						</div>
 					</div>
@@ -273,30 +282,15 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 								{(starLoading || githubStarred !== null) && (
 									<span className={styles.starBadge} aria-hidden="true">
 										{starLoading ? (
-											<svg
+											<SpinnerIcon
 												width="17"
 												height="15"
 												viewBox="0 0 24 24"
 												fill="none"
 												className={styles.starSpinner}
-											>
-												<circle
-													cx="12"
-													cy="12"
-													r="9"
-													stroke="currentColor"
-													strokeWidth="2.5"
-													strokeOpacity="0.25"
-												/>
-												<path
-													d="M21 12a9 9 0 0 0-9-9"
-													stroke="currentColor"
-													strokeWidth="2.5"
-													strokeLinecap="round"
-												/>
-											</svg>
+											/>
 										) : githubStarred ? (
-											<svg
+											<StarIcon
 												width="17"
 												height="17"
 												viewBox="0 0 24 24"
@@ -305,9 +299,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 												strokeWidth="1.5"
 												strokeLinecap="round"
 												strokeLinejoin="round"
-											>
-												<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-											</svg>
+											/>
 										) : (
 											<a
 												href={config.github.client.url}
@@ -315,7 +307,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 												rel="noopener noreferrer"
 												title="Star Web-Next-Music/Next-Music-Client on GitHub"
 											>
-												<svg
+												<StarIcon
 													width="17"
 													height="17"
 													viewBox="0 0 24 24"
@@ -324,9 +316,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 													strokeWidth="1.5"
 													strokeLinecap="round"
 													strokeLinejoin="round"
-												>
-													<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-												</svg>
+												/>
 											</a>
 										)}
 									</span>
@@ -352,7 +342,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 						<ProfileStatus text={status.status} editor={status} />
 						<div className={styles.headerStats}>
 							<div>
-								<svg
+								<HeartIcon
 									aria-hidden="true"
 									width="17"
 									height="15"
@@ -362,14 +352,12 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 									strokeWidth="2"
 									strokeLinecap="round"
 									strokeLinejoin="round"
-								>
-									<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-								</svg>
+								/>
 								<strong>{likedIds.length}</strong>
 								<span>Liked tracks</span>
 							</div>
 							<div>
-								<svg
+								<TracksIcon
 									aria-hidden="true"
 									width="17"
 									height="15"
@@ -379,13 +367,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 									strokeWidth="2"
 									strokeLinecap="round"
 									strokeLinejoin="round"
-								>
-									<path d="M16 5H3" />
-									<path d="M11 12H3" />
-									<path d="M11 19H3" />
-									<path d="M21 16V5" />
-									<circle cx="18" cy="16" r="3" />
-								</svg>
+								/>
 								<strong>{playlists.length}</strong>
 								<span>Playlists</span>
 							</div>
@@ -397,7 +379,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 							className={`${styles.statItem} ${styles.statTab} ${tab === "bio" ? styles.statItemActive : ""}`}
 							onClick={() => setTab("bio")}
 						>
-							<svg
+							<ProfileUserIcon
 								xmlns="http://www.w3.org/2000/svg"
 								width="16"
 								height="16"
@@ -407,10 +389,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 								strokeWidth="2"
 								strokeLinecap="round"
 								strokeLinejoin="round"
-							>
-								<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-								<circle cx="12" cy="7" r="4" />
-							</svg>
+							/>
 							<span className={`${styles.statLabel} ${styles.statLabelGrow}`}>
 								Bio
 							</span>
@@ -419,7 +398,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 							className={`${styles.statItem} ${styles.statTab} ${tab === "liked" ? styles.statItemActive : ""}`}
 							onClick={() => setTab("liked")}
 						>
-							<svg
+							<HeartIcon
 								xmlns="http://www.w3.org/2000/svg"
 								width="16"
 								height="16"
@@ -429,16 +408,14 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 								strokeWidth="2"
 								strokeLinecap="round"
 								strokeLinejoin="round"
-							>
-								<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-							</svg>
+							/>
 							<span className={styles.statLabel}>Liked tracks</span>
 						</button>
 						<button
 							className={`${styles.statItem} ${styles.statTab} ${tab === "playlists" ? styles.statItemActive : ""}`}
 							onClick={() => setTab("playlists")}
 						>
-							<svg
+							<TracksIcon
 								xmlns="http://www.w3.org/2000/svg"
 								width="16"
 								height="16"
@@ -448,13 +425,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 								strokeWidth="2"
 								strokeLinecap="round"
 								strokeLinejoin="round"
-							>
-								<path d="M16 5H3" />
-								<path d="M11 12H3" />
-								<path d="M11 19H3" />
-								<path d="M21 16V5" />
-								<circle cx="18" cy="16" r="3" />
-							</svg>
+							/>
 							<span className={styles.statLabel}>Playlists</span>
 						</button>
 					</div>
@@ -471,7 +442,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 								onClick={() => setTab("playlists")}
 							>
 								Manage
-								<svg
+								<ManageChevronIcon
 									width="11"
 									height="11"
 									viewBox="0 0 24 24"
@@ -481,9 +452,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 									strokeLinecap="round"
 									strokeLinejoin="round"
 									className={styles.chevronInline}
-								>
-									<path d="M9 18l6-6-6-6" />
-								</svg>
+								/>
 							</button>
 						}
 					>
@@ -574,7 +543,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 															setEditingBio(true);
 														}}
 													>
-														<svg
+														<EditBioIcon
 															xmlns="http://www.w3.org/2000/svg"
 															width="12"
 															height="12"
@@ -584,10 +553,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 															strokeWidth="2"
 															strokeLinecap="round"
 															strokeLinejoin="round"
-														>
-															<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
-															<path d="m15 5 4 4" />
-														</svg>
+														/>
 														{bio ? "Edit bio" : "Add bio"}
 													</button>
 												)}
@@ -727,7 +693,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 												: undefined
 										}
 									>
-										<svg
+										<PlusIcon
 											xmlns="http://www.w3.org/2000/svg"
 											width="17"
 											height="17"
@@ -737,10 +703,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 											strokeWidth="2"
 											strokeLinecap="round"
 											strokeLinejoin="round"
-										>
-											<path d="M5 12h14" />
-											<path d="M12 5v14" />
-										</svg>
+										/>
 										New Playlist
 									</button>
 								</>

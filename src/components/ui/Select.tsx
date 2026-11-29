@@ -1,5 +1,7 @@
 "use client";
 
+import { SelectCheckIcon, SelectChevronIcon } from "@/components/icons";
+
 import { useId, useRef, useState, type ReactNode } from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { cx } from "@/lib/cx";
@@ -107,21 +109,13 @@ export default function Select<T extends string>({
 												</span>
 											</SelectPrimitive.ItemText>
 											{o.value === value && (
-												<svg
+												<SelectCheckIcon
 													className={styles.optionCheck}
 													width="12"
 													height="12"
 													viewBox="0 0 24 24"
 													fill="none"
-												>
-													<path
-														d="M5 13l4 4L19 7"
-														stroke="currentColor"
-														strokeWidth="2.5"
-														strokeLinecap="round"
-														strokeLinejoin="round"
-													/>
-												</svg>
+												/>
 											)}
 										</button>
 									</SelectPrimitive.Item>
@@ -166,21 +160,13 @@ export default function Select<T extends string>({
 						>
 							{selected?.label ?? placeholder}
 							<span className={styles.dividerLayout} />
-							<svg
+							<SelectChevronIcon
 								className={cx(styles.textStyle, open && styles.textStyle2)}
 								width="10"
 								height="10"
 								viewBox="0 0 24 24"
 								fill="none"
-							>
-								<path
-									d="M6 9l6 6 6-6"
-									stroke="currentColor"
-									strokeWidth="2.5"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-								/>
-							</svg>
+							/>
 						</button>
 					</SelectPrimitive.Trigger>
 				</div>

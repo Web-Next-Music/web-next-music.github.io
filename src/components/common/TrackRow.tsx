@@ -10,7 +10,7 @@ import {
 	Play as PlayIcon,
 	X as XIcon,
 	Music as MusicIcon,
-} from "lucide-react";
+} from "@/components/icons";
 import { usePlayer } from "@/lib/miniplayer/context";
 import { encodeTrackKey, decodeTrackKey } from "@/lib/track/trackKey";
 import type { Playlist } from "@/lib/supabase/playlists";

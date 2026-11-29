@@ -1,5 +1,6 @@
 "use client";
 
+import { ServiceIcon } from "@/components/icons";
 import { usePublicQuery } from "@/lib/query";
 import type { User } from "@supabase/supabase-js";
 import Button from "@/components/ui/Button";
@@ -8,7 +9,6 @@ import {
 	getLinkedAccounts,
 	getPublicAccountLinks,
 } from "@/lib/auth/accountLinks";
-import ServiceIcon from "./ServiceIcon";
 import styles from "./ProfileConnections.module.scss";
 
 type Accounts = ReturnType<typeof getLinkedAccounts>;

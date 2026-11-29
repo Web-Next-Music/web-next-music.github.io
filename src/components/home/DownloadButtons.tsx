@@ -1,5 +1,7 @@
 "use client";
 
+import { DownloadArrowIcon, packageIconSources } from "@/components/icons";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { findAsset, formatSize, fetchLatestRelease } from "@/lib/github";
@@ -10,14 +12,19 @@ import { config } from "@/lib/config";
 
 function WindowsIcon() {
 	return (
-		<Image src="/icons/pkgs/windows.svg" width={18} height={18} alt="windows" />
+		<Image
+			src={packageIconSources.windows}
+			width={18}
+			height={18}
+			alt="windows"
+		/>
 	);
 }
 
 function AppImageIcon() {
 	return (
 		<Image
-			src="/icons/pkgs/appimage.svg"
+			src={packageIconSources.appImage}
 			width={18}
 			height={18}
 			alt="AppImage"
@@ -27,14 +34,19 @@ function AppImageIcon() {
 
 function DebIcon() {
 	return (
-		<Image src="/icons/pkgs/debian.svg" width={18} height={18} alt="debian" />
+		<Image
+			src={packageIconSources.debian}
+			width={18}
+			height={18}
+			alt="debian"
+		/>
 	);
 }
 
 function PkgIcon() {
 	return (
 		<Image
-			src="/icons/pkgs/archlinux.svg"
+			src={packageIconSources.archLinux}
 			width={18}
 			height={18}
 			alt="pacman"
@@ -188,21 +200,13 @@ export default function DownloadButtons({
 									)}
 								</span>
 							</div>
-							<svg
+							<DownloadArrowIcon
 								className={styles.dlArrow}
 								width="14"
 								height="14"
 								viewBox="0 0 24 24"
 								fill="none"
-							>
-								<path
-									d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"
-									stroke="currentColor"
-									strokeWidth="1.8"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-								/>
-							</svg>
+							/>
 						</a>
 					);
 				})}

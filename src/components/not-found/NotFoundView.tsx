@@ -1,3 +1,4 @@
+import { ArrowLeft } from "@/components/icons";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -18,15 +19,12 @@ export default function NotFoundView() {
 
 					<div className={styles.actions}>
 						<Link href="/" className={styles.btnPrimary}>
-							<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-								<path
-									d="M19 12H5M5 12l7-7M5 12l7 7"
-									stroke="currentColor"
-									strokeWidth="2"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-								/>
-							</svg>
+							<ArrowLeft
+								width="16"
+								height="16"
+								viewBox="0 0 24 24"
+								fill="none"
+							/>
 							To the homepage
 						</Link>
 					</div>

@@ -1,10 +1,17 @@
 "use client";
 
+import {
+	BanIcon,
+	HeartIcon,
+	LogoIcon,
+	StarIcon,
+	TracksIcon,
+} from "@/components/icons";
+
 import Image from "next/image";
-import LogoIcon from "@/components/common/LogoIcon";
 import { useSearchParams } from "next/navigation";
 import { navigateProfile } from "@/lib/profile/navigation";
-import { UserRound, Heart, ListMusic } from "lucide-react";
+import { UserRound, Heart, ListMusic } from "@/components/icons";
 
 import { usePublicQuery } from "@/lib/query";
 import { useState, useEffect } from "react";
@@ -199,7 +206,7 @@ export default function PublicProfileClient({
 											className={styles.starBadge}
 											title="Starred Next Music"
 										>
-											<svg
+											<StarIcon
 												width="17"
 												height="17"
 												viewBox="0 0 24 24"
@@ -208,9 +215,7 @@ export default function PublicProfileClient({
 												strokeWidth="1.5"
 												strokeLinecap="round"
 												strokeLinejoin="round"
-											>
-												<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-											</svg>
+											/>
 										</span>
 									) : (
 										<a
@@ -221,7 +226,7 @@ export default function PublicProfileClient({
 											title="Star Web-Next-Music/Next-Music-Client on GitHub"
 											data-inactive
 										>
-											<svg
+											<StarIcon
 												width="17"
 												height="17"
 												viewBox="0 0 24 24"
@@ -230,9 +235,7 @@ export default function PublicProfileClient({
 												strokeWidth="1.5"
 												strokeLinecap="round"
 												strokeLinejoin="round"
-											>
-												<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-											</svg>
+											/>
 										</a>
 									))}
 							</h1>
@@ -258,7 +261,7 @@ export default function PublicProfileClient({
 							<div className={styles.headerStats}>
 								{showLikes && (
 									<div>
-										<svg
+										<HeartIcon
 											xmlns="http://www.w3.org/2000/svg"
 											width="17"
 											height="15"
@@ -268,16 +271,14 @@ export default function PublicProfileClient({
 											strokeWidth="2"
 											strokeLinecap="round"
 											strokeLinejoin="round"
-										>
-											<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-										</svg>
+										/>
 										<strong>{stats.likes}</strong>
 										<span>Liked tracks</span>
 									</div>
 								)}
 								{showPlaylists && (
 									<div>
-										<svg
+										<TracksIcon
 											xmlns="http://www.w3.org/2000/svg"
 											width="17"
 											height="15"
@@ -287,13 +288,7 @@ export default function PublicProfileClient({
 											strokeWidth="2"
 											strokeLinecap="round"
 											strokeLinejoin="round"
-										>
-											<path d="M16 5H3" />
-											<path d="M11 12H3" />
-											<path d="M11 19H3" />
-											<path d="M21 16V5" />
-											<circle cx="18" cy="16" r="3" />
-										</svg>
+										/>
 										<strong>{stats.playlists}</strong>
 										<span>Playlists</span>
 									</div>
@@ -312,7 +307,7 @@ export default function PublicProfileClient({
 					)}
 					{banned && (
 						<div className={styles.banNotice}>
-							<svg
+							<BanIcon
 								width="17"
 								height="15"
 								viewBox="0 0 24 24"
@@ -321,10 +316,7 @@ export default function PublicProfileClient({
 								strokeWidth="2"
 								strokeLinecap="round"
 								strokeLinejoin="round"
-							>
-								<circle cx="12" cy="12" r="10" />
-								<line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-							</svg>
+							/>
 							This user has been banned.
 						</div>
 					)}

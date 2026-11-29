@@ -1,5 +1,7 @@
 "use client";
 
+import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { Stargazer } from "@/types/github";
@@ -80,21 +82,13 @@ export default function StarsSection() {
 							onClick={() => setPage((p) => Math.max(1, p - 1))}
 							disabled={page === 1}
 						>
-							<svg
+							<ChevronLeftIcon
 								width="16"
 								height="16"
 								viewBox="0 0 16 16"
 								fill="none"
 								xmlns="http://www.w3.org/2000/svg"
-							>
-								<path
-									d="M10 12L6 8L10 4"
-									stroke="currentColor"
-									strokeWidth="1.5"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-								/>
-							</svg>
+							/>
 						</button>
 
 						{Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
@@ -112,21 +106,13 @@ export default function StarsSection() {
 							onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
 							disabled={page === totalPages}
 						>
-							<svg
+							<ChevronRightIcon
 								width="16"
 								height="16"
 								viewBox="0 0 16 16"
 								fill="none"
 								xmlns="http://www.w3.org/2000/svg"
-							>
-								<path
-									d="M6 4L10 8L6 12"
-									stroke="currentColor"
-									strokeWidth="1.5"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-								/>
-							</svg>
+							/>
 						</button>
 					</div>
 				)}

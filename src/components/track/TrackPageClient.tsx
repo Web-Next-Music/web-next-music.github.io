@@ -32,7 +32,7 @@ import {
 	Clipboard as ClipboardIcon,
 	ExternalLink as ExternalLinkIcon,
 	Clock as ClockIcon,
-} from "lucide-react";
+} from "@/components/icons";
 import styles from "./TrackPageClient.module.scss";
 
 function downloadDirect(audioUrl: string) {

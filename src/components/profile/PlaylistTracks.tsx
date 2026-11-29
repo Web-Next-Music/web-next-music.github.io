@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ListMusic } from "lucide-react";
+import { ListMusic } from "@/components/icons";
 import { useLikes } from "@/lib/supabase/likesContext";
 import { useAuth } from "@/lib/auth";
 import {

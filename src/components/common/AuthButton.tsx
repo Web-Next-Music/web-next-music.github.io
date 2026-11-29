@@ -1,5 +1,12 @@
 "use client";
 
+import {
+	DetectorIcon,
+	LogOutIcon,
+	StarIcon,
+	UserIcon,
+} from "@/components/icons";
+
 import Image from "next/image";
 
 import { useCallback, useState, useRef, useEffect } from "react";
@@ -83,9 +90,12 @@ export default function AuthButton() {
 			</button>
 			{githubStarred && !isBanned && (
 				<span className={styles.avatarStar} aria-hidden="true">
-					<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-						<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-					</svg>
+					<StarIcon
+						width="12"
+						height="12"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+					/>
 				</span>
 			)}
 
@@ -116,7 +126,7 @@ export default function AuthButton() {
 						router.push(`/profile?id=${user.id}`);
 					}}
 				>
-					<svg
+					<UserIcon
 						width="16"
 						height="16"
 						viewBox="0 0 24 24"
@@ -125,10 +135,7 @@ export default function AuthButton() {
 						strokeWidth="2"
 						strokeLinecap="round"
 						strokeLinejoin="round"
-					>
-						<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-						<circle cx="12" cy="7" r="4" />
-					</svg>
+					/>
 					Profile
 				</Link>
 				<Link
@@ -136,7 +143,7 @@ export default function AuthButton() {
 					className={dropdownStyles.item}
 					onClick={closeDropdown}
 				>
-					<svg
+					<DetectorIcon
 						width="16"
 						height="16"
 						viewBox="0 0 24 24"
@@ -145,11 +152,7 @@ export default function AuthButton() {
 						strokeWidth="2"
 						strokeLinecap="round"
 						strokeLinejoin="round"
-					>
-						<circle cx="11" cy="11" r="8" />
-						<path d="M21 21l-4.35-4.35" />
-						<path d="M11 8v6M8 11h6" />
-					</svg>
+					/>
 					DDetector
 				</Link>
 				<button
@@ -160,31 +163,7 @@ export default function AuthButton() {
 						await signOut();
 					}}
 				>
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-						<path
-							d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						/>
-						<polyline
-							points="16 17 21 12 16 7"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						/>
-						<line
-							x1="21"
-							y1="12"
-							x2="9"
-							y2="12"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinecap="round"
-						/>
-					</svg>
+					<LogOutIcon width="16" height="16" viewBox="0 0 24 24" fill="none" />
 					Sign Out
 				</button>
 			</Dropdown>

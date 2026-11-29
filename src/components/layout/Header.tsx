@@ -5,6 +5,7 @@ import styles from "./Header.module.scss";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { headerIconSources } from "@/components/icons";
 import AuthButton from "@/components/common/AuthButton";
 import Dropdown from "@/components/ui/Dropdown";
 import NavItem from "@/components/ui/NavItem";
@@ -68,13 +69,7 @@ export default function Header({
 							<div
 								className={styles.logoImg}
 								style={{
-									backgroundImage: isHiddenMode
-										? 'url("/icons/ugcShare.webp")'
-										: condemnedMode
-											? 'url("/icons/icon-256-condemned.png")'
-											: useGtaviLogo
-												? 'url("/icons/GTAVI.png")'
-												: 'url("/icons/icon-256.png")',
+									backgroundImage: `url("${isHiddenMode ? headerIconSources.ugcShare : condemnedMode ? headerIconSources.condemned : useGtaviLogo ? headerIconSources.gtavi : headerIconSources.default}")`,
 								}}
 							/>
 						</div>

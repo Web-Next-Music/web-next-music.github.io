@@ -21,7 +21,7 @@ import {
 	getStoreSnapshot,
 	getServerSnapshot,
 } from "@/lib/track/trackStore";
-import { Plus, Check, Pause, Play, Music } from "lucide-react";
+import { Plus, Check, Pause, Play, Music } from "@/components/icons";
 import { usePlayer } from "@/lib/miniplayer";
 import LikeButton from "@/components/common/LikeButton";
 import Menu from "@/components/ui/Menu";

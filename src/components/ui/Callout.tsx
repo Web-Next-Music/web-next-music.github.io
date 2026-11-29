@@ -1,6 +1,11 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, Info, TriangleAlert } from "lucide-react";
+import {
+	AlertTriangle,
+	CheckCircle2,
+	Info,
+	TriangleAlert,
+} from "@/components/icons";
 import type {
 	AnchorHTMLAttributes,
 	ButtonHTMLAttributes,

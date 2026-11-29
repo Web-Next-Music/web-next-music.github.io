@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorIcon } from "@/components/icons";
+
 import { Component, type ReactNode } from "react";
 import styles from "./ErrorBoundary.module.scss";
 
@@ -25,31 +27,14 @@ export class ErrorBoundary extends Component<Props, State> {
 			return (
 				<div className={styles.page}>
 					<div className={styles.header}>
-						<svg
+						<ErrorIcon
 							className={styles.icon}
 							width="72"
 							height="72"
 							viewBox="0 0 72 72"
 							fill="none"
 							xmlns="http://www.w3.org/2000/svg"
-						>
-							<circle
-								cx="36"
-								cy="36"
-								r="34"
-								stroke="currentColor"
-								strokeWidth="3"
-							/>
-							<rect
-								x="33"
-								y="18"
-								width="6"
-								height="24"
-								rx="3"
-								fill="currentColor"
-							/>
-							<circle cx="36" cy="52" r="3.5" fill="currentColor" />
-						</svg>
+						/>
 						<span className={styles.title}>Something went wrong</span>
 						<button
 							type="button"

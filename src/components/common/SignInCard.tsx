@@ -1,6 +1,6 @@
 "use client";
 
-import ServiceIcon from "@/components/profile/ServiceIcon";
+import { CloseIcon, ServiceIcon } from "@/components/icons";
 import { AUTH_SERVICES, type AccountProvider } from "@/lib/auth/accountLinks";
 import styles from "./SignInCard.module.scss";
 
@@ -36,14 +36,7 @@ export default function SignInCard({
 					onClick={onClose}
 					aria-label="Close"
 				>
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-						<path
-							d="M18 6L6 18M6 6l12 12"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinecap="round"
-						/>
-					</svg>
+					<CloseIcon width="16" height="16" viewBox="0 0 24 24" fill="none" />
 				</button>
 			)}
 			<div className={styles.panel}>

@@ -1,5 +1,7 @@
 "use client";
 
+import { WarningIcon } from "@/components/icons";
+
 import Image from "next/image";
 
 import { useEffect, useState, useCallback } from "react";
@@ -222,15 +224,12 @@ export default function LaSettingsClient() {
 									tone="warning"
 									title="Confirm connection"
 									icon={
-										<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-											<path
-												d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"
-												stroke="currentColor"
-												strokeWidth="2"
-												strokeLinecap="round"
-												strokeLinejoin="round"
-											/>
-										</svg>
+										<WarningIcon
+											width="18"
+											height="18"
+											viewBox="0 0 24 24"
+											fill="none"
+										/>
 									}
 								>
 									Continuing will send your GitHub credentials to{" "}
@@ -249,15 +248,12 @@ export default function LaSettingsClient() {
 									tone="warning"
 									title="GitHub session expired"
 									icon={
-										<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-											<path
-												d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"
-												stroke="currentColor"
-												strokeWidth="2"
-												strokeLinecap="round"
-												strokeLinejoin="round"
-											/>
-										</svg>
+										<WarningIcon
+											width="18"
+											height="18"
+											viewBox="0 0 24 24"
+											fill="none"
+										/>
 									}
 								>
 									Your GitHub session needs to be refreshed before we can check

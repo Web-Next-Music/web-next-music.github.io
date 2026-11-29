@@ -3,7 +3,12 @@
 import { useQueryClient } from "@tanstack/react-query";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, ShieldCheck, Link } from "lucide-react";
+import {
+	AlertTriangle,
+	Link,
+	ServiceIcon,
+	ShieldCheck,
+} from "@/components/icons";
 import { useAuth } from "@/lib/auth";
 import {
 	AUTH_SERVICES,
@@ -19,7 +24,6 @@ import {
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Modal from "@/components/ui/Modal";
-import ServiceIcon from "./ServiceIcon";
 import styles from "./AccountConnections.module.scss";
 
 type PendingTransfer = NonNullable<

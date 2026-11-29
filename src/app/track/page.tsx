@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { headerIconSources } from "@/components/icons";
 import TrackPageClient from "@components/track/TrackPageClient";
 
 export const metadata: Metadata = {
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: "Next Music Player",
 		description: "Custom web player for Yandex Music",
-		images: ["https://nm.diram1x.ru/icons/ugcShare.webp"],
+		images: [`https://nm.diram1x.ru${headerIconSources.ugcShare}`],
 		type: "website",
 	},
 };

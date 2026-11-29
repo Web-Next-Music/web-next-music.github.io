@@ -1,5 +1,7 @@
 "use client";
 
+import { PlaylistIcon } from "@/components/icons";
+
 import Image from "next/image";
 import { navigateProfile } from "@/lib/profile/navigation";
 import {
@@ -95,7 +97,7 @@ export default function PlaylistCard({
 								onError={() => setFailedCover(cover)}
 							/>
 						) : (
-							<svg
+							<PlaylistIcon
 								aria-hidden="true"
 								width="24"
 								height="24"
@@ -105,11 +107,7 @@ export default function PlaylistCard({
 								strokeWidth="1.5"
 								strokeLinecap="round"
 								strokeLinejoin="round"
-							>
-								<path d="M9 18V5l12-2v13" />
-								<circle cx="6" cy="18" r="3" />
-								<circle cx="18" cy="16" r="3" />
-							</svg>
+							/>
 						)}
 					</span>
 					<span className={styles.playlistCardInfo}>

@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { usePublicQuery } from "@/lib/query";
-import { Heart } from "lucide-react";
+import { Heart } from "@/components/icons";
 import { getPublicLikedTracks } from "@/lib/supabase/publicProfile";
 import {
 	ensureTracksLoaded,
