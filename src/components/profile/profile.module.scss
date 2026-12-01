@@ -21,7 +21,7 @@
 	display: contents;
 }
 
-.userCard {
+.userCard.userCard {
 	grid-column: 1;
 	grid-row: 1;
 	min-height: 180px;
@@ -1195,7 +1195,7 @@
 		gap: 16px;
 	}
 
-	.userCard {
+	.userCard.userCard {
 		min-height: 140px;
 		padding: 20px;
 		column-gap: 16px;
