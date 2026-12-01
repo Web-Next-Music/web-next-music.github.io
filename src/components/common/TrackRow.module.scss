@@ -18,7 +18,7 @@
 		border-color: var(--border);
 
 		.actions {
-			opacity: 1;
+			visibility: visible;
 		}
 	}
 }
@@ -96,8 +96,7 @@
 	align-items: center;
 	gap: 6px;
 	flex-shrink: 0;
-	opacity: 0;
-	transition: opacity 0.15s;
+	visibility: hidden;
 }
 
 .playBtn {
@@ -109,7 +108,7 @@
 
 @include bp.tablet-sm {
 	.actions {
-		opacity: 1;
+		visibility: visible;
 	}
 }
 
@@ -122,6 +121,7 @@
 .textStyle {
 	color: var(--accent);
 	border-color: var(--accent);
+	visibility: visible;
 }
 
 .textStyle2 {
