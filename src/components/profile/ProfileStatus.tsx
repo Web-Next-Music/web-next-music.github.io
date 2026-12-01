@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/Modal";
 import type { useProfileStatus } from "@/lib/profile/useProfileStatus";
+import LoadingDots from "@/components/ui/LoadingDots";
 import styles from "./profile.module.scss";
 
 type StatusEditor = ReturnType<typeof useProfileStatus>;
@@ -117,7 +119,9 @@ export default function ProfileStatus({
 	return (
 		<div className={styles.headerStatus}>
 			{editor?.loading ? (
-				<div className={styles.statusField}>Loading status…</div>
+				<div className={`${styles.statusField} ${styles.statusLoader}`}>
+					<LoadingDots label="Loading status" />
+				</div>
 			) : editor?.editing && !open ? (
 				statusInput
 			) : (

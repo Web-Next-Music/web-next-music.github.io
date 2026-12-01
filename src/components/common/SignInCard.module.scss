@@ -13,9 +13,6 @@
 	max-width: 44rem;
 	min-height: 23rem;
 	margin: auto;
-	border: 1px solid var(--border);
-	border-radius: 1.25rem;
-	background: var(--surface);
 	box-shadow: 0 24px 80px #0008;
 	color: var(--text);
 }
@@ -34,14 +31,13 @@
 	gap: 1.75rem;
 	min-width: 0;
 	padding: 3.5rem 2rem 2.75rem;
-	background: var(--surface);
 }
 
 .title {
 	margin: 0;
 	font-family: "Lucky Star", sans-serif;
-	font-weight: 400;
-	font-size: 2.5rem;
+	font-weight: var(--font-weight-regular);
+	font-size: var(--font-size-2-5-rem);
 	line-height: 1.1;
 }
 
@@ -65,7 +61,7 @@
 	width: 2rem;
 	height: 2rem;
 	border: 1px solid var(--border);
-	border-radius: 0.625rem;
+	border-radius: var(--radius-sm);
 	background: var(--surface2);
 	color: var(--muted);
 	cursor: pointer;
@@ -74,46 +70,15 @@
 		background 0.15s;
 }
 
-.githubBtnLayout {
-	display: grid;
+.githubBtnLayout.githubBtnLayout {
 	grid-column: 1 / -1;
-	grid-template-columns: subgrid;
-	align-items: center;
-	gap: 0.625rem;
+	justify-content: center;
 	width: 100%;
 	min-height: 2.875rem;
-	padding: 0.75rem;
-	border: 1px solid var(--border);
-	border-radius: 0.625rem;
-	background: var(--surface2);
-	color: var(--text);
-	font-family: var(--font-heading-large);
-	font-size: 14px;
-	font-weight: 600;
-	cursor: pointer;
-	transition:
-		background 0.15s,
-		border-color 0.15s;
-
-	&:disabled {
-		cursor: not-allowed;
-		opacity: 0.65;
-	}
-
-	svg {
-		grid-column: 2;
-		overflow: visible;
-	}
+	font-size: var(--font-size-14-px);
 }
 
-.providerLabel {
-	grid-column: 3;
-	min-width: 0;
-	text-align: center;
-}
-
-.closeBtnLayout:focus-visible,
-.githubBtnLayout:focus-visible {
+.closeBtnLayout:focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
 }
@@ -123,17 +88,12 @@
 		background: var(--accent-surface);
 		color: var(--text);
 	}
-
-	.githubBtnLayout:hover:not(:disabled) {
-		background: var(--accent-surface);
-		border-color: var(--accent-border-strong);
-	}
 }
 
 .errorLayout {
 	grid-column: 1 / -1;
 	overflow-wrap: anywhere;
-	font-size: 13px;
+	font-size: var(--font-size-13-px);
 	color: var(--danger);
 	background: var(--danger-surface);
 	border: 1px solid var(--danger-border);
@@ -157,16 +117,16 @@
 	}
 
 	.title {
-		font-size: 2.125rem;
+		font-size: var(--font-size-2-125-rem);
 	}
 
 	.copy {
 		column-gap: 0.5rem;
 	}
 
-	.githubBtnLayout {
+	.githubBtnLayout.githubBtnLayout {
 		gap: 0.5rem;
 		padding-inline: 0.5rem;
-		font-size: 12px;
+		font-size: var(--font-size-12-px);
 	}
 }

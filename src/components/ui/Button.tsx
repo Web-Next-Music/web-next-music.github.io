@@ -6,7 +6,11 @@ import Spinner from "./Spinner";
 import styles from "./Button.module.scss";
 
 export type ButtonVariant =
-	"primary" | "secondary" | "ghost" | "danger" | "pill";
+	| "primary"
+	| "secondary"
+	| "ghost"
+	| "danger"
+	| "pill";
 export type ButtonSize = "sm" | "md" | "lg";
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {

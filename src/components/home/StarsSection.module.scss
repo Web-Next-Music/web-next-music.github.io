@@ -13,8 +13,8 @@
 }
 
 .sectionLabel {
-	font-size: 14px;
-	font-weight: 800;
+	font-size: var(--font-size-14-px);
+	font-weight: var(--font-weight-extrabold);
 	font-family: var(--font-base);
 	color: var(--accent);
 	letter-spacing: 2px;
@@ -22,16 +22,17 @@
 }
 
 .sectionTitle {
-	font-size: 32px;
-	font-weight: 700;
+	font-size: var(--font-size-32-px);
+	font-weight: var(--font-weight-bold);
 	letter-spacing: -1px;
 	margin-bottom: 10px;
 	font-family: var(--font-heading-large);
 }
 
 .sectionSub {
-	font-size: 14px;
-	font-weight: 700;
+	font-size: var(--font-size-14-px);
+	font-weight: var(--font-weight-bold);
+	font-family: var(--font-mono);
 	color: var(--muted);
 	margin-bottom: 20px;
 }
@@ -72,8 +73,8 @@
 }
 
 .name {
-	font-size: 14px;
-	font-weight: 800;
+	font-size: var(--font-size-14-px);
+	font-weight: var(--font-weight-extrabold);
 	text-align: center;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -83,22 +84,46 @@
 }
 
 .empty {
-	font-size: 14px;
-	font-weight: 700;
+	font-size: var(--font-size-14-px);
+	font-weight: var(--font-weight-bold);
 	color: var(--muted);
 	grid-column: 1 / -1;
 }
 
 .pagination {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0 0.5rem;
+	margin-top: 20px;
+}
+
+.pageNumbers {
 	display: flex;
-	background-color: var(--bg);
-	border: 1px solid var(--border);
-	padding: 10px;
-	border-radius: var(--radius-pill);
+	grid-column: 2;
+	gap: 6px;
+}
+
+.ellipsis {
+	display: flex;
+	width: 34px;
+	height: 34px;
 	align-items: center;
 	justify-content: center;
-	gap: 6px;
-	margin-top: 20px;
+	color: var(--muted);
+	font-family: var(--font-base);
+	font-size: var(--font-size-13-px);
+	font-weight: var(--font-weight-extrabold);
+}
+
+.pagination > .pageBtnLayout:first-child {
+	justify-self: start;
+}
+
+.pagination > .pageBtnLayout:last-child {
+	justify-self: end;
 }
 
 .pageBtn {
@@ -112,9 +137,9 @@
 	border: 1px solid var(--border);
 	background: var(--surface);
 	color: var(--text);
-	font-size: 13px;
+	font-size: var(--font-size-13-px);
 	font-family: var(--font-base);
-	font-weight: 800;
+	font-weight: var(--font-weight-extrabold);
 	cursor: pointer;
 	transition:
 		background 0.15s,
@@ -137,7 +162,7 @@
 	background: var(--accent);
 	border-color: var(--accent);
 	color: var(--bg);
-	font-weight: 700;
+	font-weight: var(--font-weight-bold);
 
 	&:hover:not(:disabled) {
 		background: var(--accent2);
@@ -183,94 +208,42 @@
 }
 
 .cardLayout {
-	background: var(--bg);
-	border-radius: 1rem;
 	height: 6.75rem;
 	padding: 0.9375rem;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 0.9375rem;
-	transition: all 0.2s;
-	cursor: pointer;
-	border: 1px solid var(--border);
-}
-
-@media (hover: hover) {
-	.cardLayout:hover {
-		background: var(--surface);
-		border-color: var(--border);
-	}
 }
 
 .pageBtnLayout {
 	display: flex;
-	height: 2.125rem;
 	width: 2.125rem;
-	cursor: pointer;
+	height: 2.125rem;
+	padding: 0;
 	align-items: center;
 	justify-content: center;
+	border: 0;
 	border-radius: var(--radius-full);
-}
-
-.pageBtnActiveLayout {
-	border-color: var(--accent);
-}
-
-.pageBtnLayout {
-	padding: 0px;
-	font-family: var(--font-base);
-	font-size: 13px;
-}
-
-.pageBtnActiveLayout {
-	font-weight: 700;
-}
-
-.pageBtnLayout {
-	font-weight: 800;
-}
-
-.pageBtnActiveLayout {
-	color: var(--bg);
-}
-
-.pageBtnLayout {
+	background: transparent;
 	color: var(--text);
+	cursor: pointer;
+	font-family: var(--font-base);
+	font-size: var(--font-size-13-px);
+	font-weight: var(--font-weight-extrabold);
+	transition: color 0.15s;
 }
 
 .pageBtnActiveLayout {
-	background: var(--accent);
+	color: var(--accent);
+	font-weight: var(--font-weight-bold);
 }
 
-.pageBtnLayout {
-	background: var(--surface);
-	border: 1px solid var(--border);
-	transition:
-		background 0.15s,
-		border-color 0.15s,
-		color 0.15s;
+.pageBtnLayout:hover:not(:disabled) {
+	color: var(--accent);
 }
 
 .pageBtnLayout:disabled {
 	cursor: default;
 	opacity: 0.35;
-}
-
-.pageBtnActiveLayout:hover:not(:disabled) {
-	border-color: var(--accent2);
-}
-
-.pageBtnLayout:hover:not(:disabled) {
-	border-color: var(--accent);
-	color: var(--accent);
-}
-
-.pageBtnActiveLayout:hover:not(:disabled) {
-	color: var(--bg);
-	background: var(--accent2);
-}
-
-.pageBtnLayout:hover:not(:disabled) {
-	background: var(--surface2);
 }

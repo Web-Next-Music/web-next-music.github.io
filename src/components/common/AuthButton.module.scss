@@ -7,29 +7,6 @@
 	animation: nm-pulse 1.4s var(--ease-in-out) infinite;
 }
 
-.signInBtn {
-	font-family: var(--font-heading-large);
-	font-size: 14px;
-	font-weight: 700;
-	color: var(--muted);
-	padding: 6px 14px;
-	border-radius: var(--radius-xs);
-	border: 1px solid var(--border);
-	background: none;
-	cursor: pointer;
-	transition:
-		color 0.15s,
-		border-color 0.15s,
-		background 0.15s;
-	white-space: nowrap;
-
-	&:hover {
-		color: var(--accent);
-		border-color: var(--accent);
-		background: var(--badge-background-color);
-	}
-}
-
 .wrap {
 	position: relative;
 }
@@ -43,8 +20,8 @@
 	border: 1px solid var(--accent-border-strong);
 	color: var(--accent);
 	font-family: var(--font-heading-large);
-	font-size: 13px;
-	font-weight: 700;
+	font-size: var(--font-size-13-px);
+	font-weight: var(--font-weight-bold);
 	cursor: pointer;
 	display: flex;
 	align-items: center;
@@ -95,31 +72,6 @@
 	animation: nm-pulse 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.signInBtnLayout {
-	font-family: var(--font-heading-large);
-	font-size: 14px;
-	font-weight: 700;
-	color: var(--muted);
-	padding: 6px 14px;
-	border-radius: var(--radius-xs);
-	border: 1px solid var(--border);
-	background-image: none;
-	cursor: pointer;
-	transition:
-		color 0.15s,
-		border-color 0.15s,
-		background 0.15s;
-	white-space: nowrap;
-}
-
-@media (hover: hover) {
-	.signInBtnLayout:hover {
-		color: var(--accent);
-		border-color: var(--accent);
-		background: var(--badge-background-color);
-	}
-}
-
 .avatarBtnLayout {
 	position: relative;
 	width: 2rem;
@@ -129,8 +81,8 @@
 	border: 1px solid var(--accent-border-strong);
 	color: var(--accent);
 	font-family: var(--font-heading-large);
-	font-size: 13px;
-	font-weight: 700;
+	font-size: var(--font-size-13-px);
+	font-weight: var(--font-weight-bold);
 	cursor: pointer;
 	display: flex;
 	align-items: center;

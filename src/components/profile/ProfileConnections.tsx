@@ -1,9 +1,10 @@
 "use client";
 
-import { ServiceIcon } from "@/components/icons";
+import ServiceButton from "@/components/common/ServiceButton";
 import { usePublicQuery } from "@/lib/query";
 import type { User } from "@supabase/supabase-js";
 import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
 import {
 	AUTH_SERVICES,
 	getLinkedAccounts,
@@ -33,48 +34,27 @@ export default function ProfileConnections({
 	if (!accounts.length) return null;
 
 	return (
-		<div
+		<Card
+			radius="sm"
 			className={`${styles.connections} ${className ?? ""}`}
+			padding="none"
 			aria-label="Connected accounts"
 		>
 			{AUTH_SERVICES.flatMap(({ provider, name }) => {
 				const account = accounts.find((item) => item.provider === provider);
 				if (!account) return [];
 				const url = safeAccountUrl(account.url);
-				const content = (
-					<>
-						<ServiceIcon provider={provider} width={18} height={18} />
-						<span className={styles.serviceName}>{name}</span>
-						{account.label && (
-							<span className={styles.username}>{account.label}</span>
-						)}
-					</>
-				);
 				return [
-					url ? (
-						<a
-							key={provider}
-							className={styles.pill}
-							href={url}
-							target="_blank"
-							rel="noopener noreferrer"
-							title={account.label || name}
-							aria-label={`${name}${account.label ? `: ${account.label}` : ""} (opens in a new tab)`}
-						>
-							{content}
-						</a>
-					) : (
-						<span
-							key={provider}
-							className={styles.pill}
-							title={account.label || name}
-						>
-							{content}
-						</span>
-					),
+					<ServiceButton
+						key={provider}
+						provider={provider}
+						name={name}
+						label={account.label}
+						href={url}
+					/>,
 				];
 			})}
-		</div>
+		</Card>
 	);
 }
 

@@ -11,6 +11,7 @@ import Footer from "@/components/layout/Footer";
 import Select from "@/components/ui/Select";
 import Callout from "@/components/ui/Callout";
 import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
 import Input from "@/components/ui/Input";
 import Switch from "@/components/ui/Switch";
 import Textarea from "@/components/ui/Textarea";
@@ -200,10 +201,15 @@ export default function LaSettingsClient() {
 				)}
 
 				{missingParams && (
-					<div className={styles.noticeLayout}>
+					<Card
+						className={styles.noticeLayout}
+						padding="none"
+						radius="sm"
+						tone="raised"
+					>
 						Open this page with <code>?server=host</code> (optionally{" "}
 						<code>&amp;port=port</code>) to manage a server
-					</div>
+					</Card>
 				)}
 
 				{signedOut && (
@@ -215,8 +221,10 @@ export default function LaSettingsClient() {
 				)}
 
 				{!missingParams && !signedOut && (
-					<div className={styles.card}>
-						{authLoading && <div className={styles.skeletonCard} />}
+					<Card className={styles.card} padding="lg">
+						{authLoading && (
+							<Card className={styles.skeletonCard} padding="none" />
+						)}
 
 						{!authLoading && user && !confirmed && (
 							<div className={styles.confirmBlock}>
@@ -268,7 +276,7 @@ export default function LaSettingsClient() {
 						)}
 
 						{!authLoading && user && confirmed && loadingSettings && (
-							<div className={styles.skeletonCard} />
+							<Card className={styles.skeletonCard} padding="none" />
 						)}
 
 						{!authLoading &&
@@ -286,7 +294,7 @@ export default function LaSettingsClient() {
 
 						{confirmed && settings && !loadingSettings && (
 							<>
-								<div className={styles.sectionLayout}>
+								<Card padding="lg" radius="sm" tone="raised">
 									<div className={styles.sectionTitle}>General</div>
 
 									<div className={styles.fieldLayout}>
@@ -331,9 +339,9 @@ export default function LaSettingsClient() {
 											}
 										/>
 									</div>
-								</div>
+								</Card>
 
-								<div className={styles.sectionLayout}>
+								<Card padding="lg" radius="sm" tone="raised">
 									<div className={styles.sectionTitle}>Connection</div>
 
 									<div className={styles.fieldLayout}>
@@ -375,7 +383,7 @@ export default function LaSettingsClient() {
 											}
 										/>
 									</div>
-								</div>
+								</Card>
 
 								<div className={styles.saveBar}>
 									<Button
@@ -394,7 +402,7 @@ export default function LaSettingsClient() {
 								</div>
 							</>
 						)}
-					</div>
+					</Card>
 				)}
 			</div>
 			<Footer />

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Nunito, Quicksand, Syne } from "next/font/google";
+import { Montserrat, Syne } from "next/font/google";
 import { Suspense } from "react";
 import { ThemeProvider } from "@/lib/theme";
 import { PlayerProvider } from "@/lib/miniplayer";
@@ -10,6 +10,7 @@ import AuthModal from "@/components/common/AuthModal";
 import BanBanner from "@/components/layout/BanBanner";
 import { AppWrapper } from "@/components/layout/AppWrapper";
 import { ErrorBoundary } from "@/components/common/ErrorBoundary";
+import "@fontsource/dm-mono/500.css";
 import "./globals.scss";
 
 export const metadata: Metadata = {
@@ -39,31 +40,18 @@ const securityPolicy = [
 	process.env.NODE_ENV === "development"
 		? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
 		: "script-src 'self' 'unsafe-inline'",
-	"style-src 'self' 'unsafe-inline'",
+	"style-src 'self' 'unsafe-inline' https://api.fontshare.com",
 	"img-src 'self' data: blob: https:",
 	"media-src 'self' blob: https:",
 	"connect-src 'self' https:",
-	"font-src 'self' data: https://fonts.gstatic.com",
+	"font-src 'self' data: https://fonts.gstatic.com https://cdn.fontshare.com",
 	"frame-src 'self' https://accounts.spotify.com https://discord.com",
 ].join("; ");
-
-const nunito = Nunito({
-	subsets: ["latin", "cyrillic"],
-	variable: "--font-nunito",
-	display: "swap",
-});
 
 const syne = Syne({
 	subsets: ["latin"],
 	weight: ["400", "500", "700"],
 	variable: "--font-syne",
-	display: "swap",
-});
-
-const quicksand = Quicksand({
-	subsets: ["latin"],
-	weight: ["400", "500", "700"],
-	variable: "--font-quicksand",
 	display: "swap",
 });
 
@@ -87,7 +75,7 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={`${nunito.variable} ${quicksand.variable} ${syne.variable} ${montserrat.variable}`}
+			className={`${syne.variable} ${montserrat.variable}`}
 			suppressHydrationWarning
 		>
 			<body suppressHydrationWarning>

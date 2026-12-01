@@ -1,5 +1,3 @@
-"use client";
-
 import {
 	useId,
 	type ElementType,
@@ -12,11 +10,11 @@ import styles from "./Card.module.scss";
 import modalStyles from "./Modal.module.scss";
 
 export type CardPadding = "none" | "sm" | "md" | "lg";
-export type CardRadius = "md" | "lg" | "xl";
+export type CardRadius = "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 export type CardTone = "surface" | "raised";
 
 interface Props extends HTMLAttributes<HTMLDivElement> {
-	as?: "div" | "section" | "article" | "li";
+	as?: "div" | "section" | "article" | "aside" | "nav" | "li";
 	padding?: CardPadding;
 	radius?: CardRadius;
 	tone?: CardTone;
@@ -27,10 +25,26 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
 	ref?: Ref<HTMLDivElement>;
 }
 
+const paddingClasses: Record<CardPadding, string> = {
+	none: styles.paddingNone,
+	sm: styles.paddingSm,
+	md: styles.paddingMd,
+	lg: styles.paddingLg,
+};
+
+const radiusClasses: Record<CardRadius, string> = {
+	sm: styles.radiusSm,
+	md: styles.radiusMd,
+	lg: styles.radiusLg,
+	xl: styles.radiusXl,
+	"2xl": styles.radius2xl,
+	"3xl": styles.radius3xl,
+};
+
 export default function Card({
 	as = "div",
-	padding = "md",
-	radius = "lg",
+	padding,
+	radius = "2xl",
 	tone = "surface",
 	interactive = false,
 	variant = "default",
@@ -42,55 +56,42 @@ export default function Card({
 }: Props) {
 	const headingId = useId();
 	const Tag = as as ElementType;
-	if (variant === "modal") {
-		return (
-			<Tag
-				className={cx(styles.modalCard, className)}
-				aria-labelledby={heading ? headingId : undefined}
-				{...rest}
-			>
-				{(heading || headerActions) && (
-					<div className={cx(modalStyles.head, styles.modalHead)}>
-						{heading && (
-							<h2
-								id={headingId}
-								className={cx(modalStyles.title, styles.modalHeading)}
-							>
-								{heading}
-							</h2>
-						)}
-						{headerActions}
-					</div>
-				)}
-				<div className={styles.modalBody}>{children}</div>
-			</Tag>
-		);
-	}
-	const paddingClasses: Record<CardPadding, string> = {
-		none: styles["pad-none"],
-		sm: styles["pad-sm"],
-		md: styles["pad-md"],
-		lg: styles["pad-lg"],
-	};
-	const radiusClasses: Record<CardRadius, string> = {
-		md: styles.mdStyle,
-		lg: styles.lgStyle,
-		xl: styles["radius-xl"],
-	};
+	const resolvedPadding = padding ?? (variant === "modal" ? "none" : "md");
 
 	return (
 		<Tag
 			className={cx(
-				styles.baseLayout,
-				paddingClasses[padding],
+				styles.card,
+				paddingClasses[resolvedPadding],
 				radiusClasses[radius],
-				tone === "raised" ? styles.elementStyle : styles.elementStyle2,
-				interactive && styles.elementStyle3,
+				tone === "raised" && styles.raised,
+				interactive && styles.interactive,
+				variant === "modal" && styles.modal,
 				className,
 			)}
+			aria-labelledby={variant === "modal" && heading ? headingId : undefined}
 			{...rest}
 		>
-			{children}
+			{variant === "modal" ? (
+				<>
+					{(heading || headerActions) && (
+						<div className={cx(modalStyles.head, styles.modalHead)}>
+							{heading && (
+								<h2
+									id={headingId}
+									className={cx(modalStyles.title, styles.modalHeading)}
+								>
+									{heading}
+								</h2>
+							)}
+							{headerActions}
+						</div>
+					)}
+					<div className={styles.modalBody}>{children}</div>
+				</>
+			) : (
+				children
+			)}
 		</Tag>
 	);
 }

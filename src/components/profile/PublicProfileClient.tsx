@@ -31,6 +31,9 @@ import PlaylistTracks from "./PlaylistTracks";
 import PublicLikedTracks from "./PublicLikedTracks";
 import likesStyles from "./publicLikes.module.scss";
 import styles from "./profile.module.scss";
+import Button from "@/components/ui/Button";
+import LoadingDots from "@/components/ui/LoadingDots";
+import { QuoteBlockContent } from "@/components/ui/QuoteBlock";
 import ProfileStatus from "./ProfileStatus";
 import { PublicProfileConnections } from "./ProfileConnections";
 import { renderBio, formatJoinDate } from "@/lib/profile/profileHelpers";
@@ -137,11 +140,7 @@ export default function PublicProfileClient({
 	if (profile === "loading") {
 		return (
 			<div className={styles.centered}>
-				<div className={styles.loadingDots}>
-					<span />
-					<span />
-					<span />
-				</div>
+				<LoadingDots />
 			</div>
 		);
 	}
@@ -173,7 +172,7 @@ export default function PublicProfileClient({
 		<div className={`${styles.page} ${styles.publicPage}`}>
 			<div className={styles.layout}>
 				<aside className={styles.sidebar}>
-					<div className={styles.userCard}>
+					<Card radius="sm" className={styles.userCard} padding="none">
 						<div className={styles.avatarWrap}>
 							{banned ? (
 								<Image
@@ -244,14 +243,15 @@ export default function PublicProfileClient({
 									<span className={styles.nameSeparator} aria-hidden="true">
 										·
 									</span>
-									<button
+									<Button
+										size="sm"
 										type="button"
 										className={styles.joinDate}
 										onClick={() => setExactDate((v) => !v)}
 									>
 										<LogoIcon size={14} aria-hidden="true" />
 										{formatJoinDate(profile.created_at, exactDate)}
-									</button>
+									</Button>
 								</>
 							)}
 						</div>
@@ -295,7 +295,7 @@ export default function PublicProfileClient({
 								)}
 							</div>
 						)}
-					</div>
+					</Card>
 				</aside>
 
 				<div className={styles.content}>
@@ -323,7 +323,13 @@ export default function PublicProfileClient({
 					{!banned && (
 						<div className={likesStyles.main}>
 							{(showLikes || showPlaylists) && (
-								<div className={likesStyles.tabs} aria-label="Profile sections">
+								<Card
+									radius="sm"
+									as="nav"
+									className={likesStyles.tabs}
+									padding="none"
+									aria-label="Profile sections"
+								>
 									<button
 										type="button"
 										aria-pressed={!visiblePlaylistId && visibleTab === "bio"}
@@ -364,7 +370,7 @@ export default function PublicProfileClient({
 											Playlists
 										</button>
 									)}
-								</div>
+								</Card>
 							)}
 							{visiblePlaylistId && (
 								<PlaylistTracks
@@ -378,6 +384,7 @@ export default function PublicProfileClient({
 							)}
 							{!visiblePlaylistId && visibleTab === "playlists" && (
 								<Card
+									radius="sm"
 									as="section"
 									variant="modal"
 									heading={
@@ -408,6 +415,7 @@ export default function PublicProfileClient({
 							)}
 							{!visiblePlaylistId && visibleTab === "bio" && (
 								<Card
+									radius="sm"
 									as="section"
 									variant="modal"
 									heading={
@@ -419,11 +427,9 @@ export default function PublicProfileClient({
 									className={styles.profileContentCard}
 								>
 									{profile.bio?.trim() ? (
-										<div
+										<QuoteBlockContent
 											className={styles.bioRendered}
-											dangerouslySetInnerHTML={{
-												__html: renderBio(profile.bio),
-											}}
+											html={renderBio(profile.bio)}
 										/>
 									) : (
 										<div className={styles.empty}>No bio</div>
@@ -438,7 +444,7 @@ export default function PublicProfileClient({
 							className={`${styles.pinnedSection} ${styles.profileRightColumn}`}
 						>
 							{showPlaylists && (
-								<Card as="section" variant="modal" heading="Pinned Playlists">
+								<Card radius="sm" as="section" variant="modal" heading="Pinned Playlists">
 									{playlists.length === 0 ? (
 										<div className={styles.empty}>No pinned playlists</div>
 									) : (

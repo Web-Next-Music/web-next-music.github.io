@@ -19,6 +19,7 @@ import { useSearchParams } from "next/navigation";
 import { navigateProfile } from "@/lib/profile/navigation";
 
 import styles from "./profile.module.scss";
+import LoadingDots from "@/components/ui/LoadingDots";
 import ProfileStatus from "./ProfileStatus";
 import ProfileSettings from "./ProfileSettings";
 import { PublicProfileConnections } from "./ProfileConnections";
@@ -31,6 +32,7 @@ import Card from "@/components/ui/Card";
 import Modal from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
+import { QuoteBlockContent } from "@/components/ui/QuoteBlock";
 
 import { useState, useEffect } from "react";
 import { config } from "@/lib/config";
@@ -182,11 +184,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 	if (loading || banChecking) {
 		return (
 			<div className={styles.centered}>
-				<div className={styles.loadingDots}>
-					<span />
-					<span />
-					<span />
-				</div>
+				<LoadingDots />
 			</div>
 		);
 	}
@@ -219,7 +217,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 			<div className={`${styles.page} ${styles.publicPage}`}>
 				<div className={styles.layout}>
 					<aside className={styles.sidebar}>
-						<div className={styles.userCard}>
+						<Card radius="sm" className={styles.userCard} padding="none">
 							<Image
 								src="/avatars/avatar-fallback.png"
 								alt="Banned"
@@ -228,7 +226,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 								className={styles.avatar}
 							/>
 							<h1 className={styles.username}>{githubId ?? "?"}</h1>
-						</div>
+						</Card>
 					</aside>
 					<div className={styles.content}>
 						<div className={styles.banNotice}>
@@ -260,7 +258,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 		<div className={`${styles.page} ${styles.profilePage}`}>
 			<div className={styles.layout}>
 				<aside className={styles.sidebar}>
-					<div className={styles.userCard}>
+					<Card radius="sm" className={styles.userCard} padding="none">
 						<div className={styles.avatarWrap}>
 							{avatarUrl ? (
 								<Image
@@ -327,14 +325,15 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 									<span className={styles.nameSeparator} aria-hidden="true">
 										·
 									</span>
-									<button
+									<Button
+										size="sm"
 										type="button"
 										className={styles.joinDate}
 										onClick={() => setExactDate((v) => !v)}
 									>
 										<LogoIcon size={14} aria-hidden="true" />
 										{formatJoinDate(user.created_at, exactDate)}
-									</button>
+									</Button>
 								</>
 							)}
 						</div>
@@ -372,9 +371,9 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 								<span>Playlists</span>
 							</div>
 						</div>
-					</div>
+					</Card>
 
-					<div className={styles.statsCard}>
+					<Card radius="sm" className={styles.statsCard} padding="none">
 						<button
 							className={`${styles.statItem} ${styles.statTab} ${tab === "bio" ? styles.statItemActive : ""}`}
 							onClick={() => setTab("bio")}
@@ -428,11 +427,12 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 							/>
 							<span className={styles.statLabel}>Playlists</span>
 						</button>
-					</div>
+					</Card>
 				</aside>
 
 				<div className={`${styles.pinnedSection} ${styles.profileRightColumn}`}>
 					<Card
+						radius="sm"
 						as="section"
 						variant="modal"
 						heading="Pinned Playlists"
@@ -476,7 +476,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 						)}
 					</Card>
 					<PublicProfileConnections userId={user.id} user={user} />
-					<div className={styles.statsCard}>
+					<Card radius="sm" className={styles.statsCard} padding="none">
 						<button
 							type="button"
 							className={`${styles.statItem} ${styles.statTab} ${tab === "settings" ? styles.statItemActive : ""}`}
@@ -486,7 +486,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 							<Settings size={16} aria-hidden="true" />
 							<span className={styles.settingsLabel}>Profile settings</span>
 						</button>
-					</div>
+					</Card>
 				</div>
 				<div className={styles.content}>
 					{tab === "playlist" && playlistId && (
@@ -523,6 +523,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 							return (
 								<>
 									<Card
+										radius="sm"
 										as="section"
 										variant="modal"
 										heading={
@@ -606,9 +607,9 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 												/>
 											</div>
 										) : bio ? (
-											<div
+											<QuoteBlockContent
 												className={styles.bioRendered}
-												dangerouslySetInnerHTML={{ __html: renderBio(bio) }}
+												html={renderBio(bio)}
 											/>
 										) : (
 											<div className={styles.empty}>
@@ -623,20 +624,21 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 
 					{tab === "liked" && (
 						<Card
+							radius="sm"
 							as="section"
 							variant="modal"
 							heading={
 								<span className={styles.privacyLabel}>
 									<Heart size={18} aria-hidden="true" />
 									<span>Liked Tracks</span>
+									{likedIds.length > 0 && (
+										<span className={styles.sectionCount}>
+											{likedIds.length}
+										</span>
+									)}
 								</span>
 							}
 							className={styles.profileContentCard}
-							headerActions={
-								likedIds.length > 0 && (
-									<span className={styles.sectionCount}>{likedIds.length}</span>
-								)
-							}
 						>
 							{likedIds.length === 0 ? (
 								<div className={styles.empty}>No liked tracks yet</div>
@@ -666,22 +668,23 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 
 					{tab === "playlists" && (
 						<Card
+							radius="sm"
 							as="section"
 							variant="modal"
 							heading={
 								<span className={styles.privacyLabel}>
 									<ListMusic size={18} aria-hidden="true" />
 									<span>Playlists</span>
-								</span>
-							}
-							className={styles.profileContentCard}
-							headerActions={
-								<>
 									{playlists.length > 0 && (
 										<span className={styles.sectionCount}>
 											{playlists.length}
 										</span>
 									)}
+								</span>
+							}
+							className={styles.profileContentCard}
+							headerActions={
+								<>
 									<button
 										className={styles.newPlaylistBtn}
 										onClick={() => !isBanned && setCreating(true)}
@@ -731,7 +734,11 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 											void handleCreatePlaylist().catch(() => {});
 									}}
 								>
-									<div className={styles.createInputBlock}>
+									<Card
+										radius="sm"
+										className={styles.createInputBlock}
+										padding="none"
+									>
 										<Input
 											aria-label="Playlist name"
 											disabled={playlistsSaving}
@@ -742,7 +749,7 @@ export default function ProfileClient({ playlistId }: { playlistId?: string }) {
 											value={newName}
 											onChange={(e) => setNewName(e.target.value)}
 										/>
-									</div>
+									</Card>
 									{playlistsError && (
 										<p className={styles.statusError} role="alert">
 											Could not create playlist. Please try again.

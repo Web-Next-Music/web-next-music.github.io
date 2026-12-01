@@ -1,3 +1,5 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap");
+
 @layer base {
 	*,
 	::after,
@@ -232,13 +234,13 @@
 	color: var(--accent);
 	border-radius: var(--radius-3xs);
 	padding: 0 3px;
-	font-weight: 600;
+	font-weight: var(--font-weight-semibold);
 }
 
 @font-face {
 	font-family: "Science Gothic";
 	src: local("Science Gothic");
-	font-weight: 700;
+	font-weight: var(--font-weight-bold);
 }
 
 @layer base {
@@ -248,7 +250,7 @@
 		box-sizing: border-box;
 		margin: 0;
 		padding: 0;
-		font-weight: 700;
+		font-weight: var(--font-weight-bold);
 	}
 }
 
@@ -256,6 +258,19 @@ input,
 textarea,
 [contenteditable] {
 	user-select: text;
+}
+
+::-webkit-scrollbar {
+	width: 3px;
+	height: 3px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--border);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -270,9 +285,15 @@ textarea,
 }
 
 :root {
-	--font-heading-large: var(--font-quicksand), sans-serif;
 	--font-logo: var(--font-syne), sans-serif;
-	--font-base: var(--font-nunito), sans-serif;
+	--font-heading-large: "Satoshi", sans-serif;
+	--font-mono: "DM Mono", monospace;
+	--font-base: "Satoshi", sans-serif;
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+	--font-weight-extrabold: 800;
 	--mini-player-h: 0px;
 	/* Radii */
 	--radius-3xs: 2px;
@@ -303,11 +324,45 @@ textarea,
 	--icon-btn-md: 30px;
 	--icon-btn-lg: 34px;
 	/* Type scale */
-	--fs-2xs: 0.58rem;
-	--fs-xs: 0.68rem;
-	--fs-sm: 0.75rem;
-	--fs-md: 0.82rem;
-	--fs-lg: 0.95rem;
+	--font-size-0-58-rem: 0.58rem;
+	--font-size-0-62-rem: 0.62rem;
+	--font-size-0-68-rem: 0.68rem;
+	--font-size-0-72-rem: 0.72rem;
+	--font-size-0-75-rem: 0.75rem;
+	--font-size-0-78-rem: 0.78rem;
+	--font-size-0-8-rem: 0.8rem;
+	--font-size-0-8125-rem: 0.8125rem;
+	--font-size-0-82-rem: 0.82rem;
+	--font-size-0-84-rem: 0.84rem;
+	--font-size-0-86-rem: 0.86rem;
+	--font-size-0-875-rem: 0.875rem;
+	--font-size-0-95-rem: 0.95rem;
+	--font-size-1-rem: 1rem;
+	--font-size-1-05-rem: 1.05rem;
+	--font-size-1-5-rem: 1.5rem;
+	--font-size-1-7-rem: 1.7rem;
+	--font-size-2-rem: 2rem;
+	--font-size-2-125-rem: 2.125rem;
+	--font-size-2-5-rem: 2.5rem;
+	--font-size-9-px: 9px;
+	--font-size-10-px: 10px;
+	--font-size-11-px: 11px;
+	--font-size-12-px: 12px;
+	--font-size-13-px: 13px;
+	--font-size-14-px: 14px;
+	--font-size-15-px: 15px;
+	--font-size-16-px: 16px;
+	--font-size-17-px: 17px;
+	--font-size-18-px: 18px;
+	--font-size-20-px: 20px;
+	--font-size-22-px: 22px;
+	--font-size-23-px: 23px;
+	--font-size-26-px: 26px;
+	--font-size-28-px: 28px;
+	--font-size-30-px: 30px;
+	--font-size-32-px: 32px;
+	--font-size-120-px: 120px;
+	--font-size-hero: clamp(52px, 5.5vw, 72px);
 	/* Motion */
 	--dur-fast: 0.12s;
 	--dur-base: 0.15s;
@@ -355,6 +410,7 @@ textarea,
 	--accent-bg-hover: rgba(0, 201, 192, 0.04);
 	--accent-bg-active: rgba(0, 201, 192, 0.05);
 	--accent-btn-hover: rgba(0, 201, 192, 0.06);
+	--button-hover-bg: #e5f5f4;
 	--accent-surface: rgba(0, 201, 192, 0.08);
 	--accent-mark-bg: rgba(0, 201, 192, 0.12);
 	--accent-surface-hover: rgba(0, 201, 192, 0.14);
@@ -404,6 +460,7 @@ textarea,
 	--accent-bg-hover: rgba(43, 254, 245, 0.04);
 	--accent-bg-active: rgba(43, 254, 245, 0.05);
 	--accent-btn-hover: rgba(43, 254, 245, 0.06);
+	--button-hover-bg: #031413;
 	--accent-surface: rgba(43, 254, 245, 0.08);
 	--accent-mark-bg: rgba(43, 254, 245, 0.12);
 	--accent-surface-hover: rgba(43, 254, 245, 0.14);

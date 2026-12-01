@@ -13,7 +13,7 @@ export default function SearchInput({
 	onClear,
 	value,
 	placeholder = "Search",
-	iconSize = 14,
+	iconSize = 16,
 	...rest
 }: Props) {
 	const showClear = Boolean(onClear && value);
@@ -21,6 +21,7 @@ export default function SearchInput({
 	return (
 		<Input
 			type="search"
+			radius="pill"
 			value={value}
 			placeholder={placeholder}
 			iconLeft={<Search size={iconSize} />}

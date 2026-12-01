@@ -1,24 +1,76 @@
-.modalCard {
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+}
+
+.raised {
+	background: var(--surface2);
+}
+
+.interactive {
+	transition:
+		background var(--dur-base) var(--ease-out),
+		border-color var(--dur-base) var(--ease-out);
+}
+
+.paddingNone {
+	padding: 0;
+}
+
+.paddingSm {
+	padding: var(--space-3);
+}
+
+.paddingMd {
+	padding: var(--space-4);
+}
+
+.paddingLg {
+	padding: var(--space-5);
+}
+
+.radiusSm {
+	border-radius: var(--radius-sm);
+}
+
+.radiusMd {
+	border-radius: var(--radius-md);
+}
+
+.radiusLg {
+	border-radius: var(--radius-lg);
+}
+
+.radiusXl {
+	border-radius: var(--radius-xl);
+}
+
+.radius2xl {
+	border-radius: var(--radius-2xl);
+}
+
+.radius3xl {
+	border-radius: var(--radius-3xl);
+}
+
+.modal {
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-2);
-	padding: 10px;
 	min-width: 0;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-2xl);
-
+	padding: 10px;
 	overflow: hidden;
 }
 
-.modalCard .modalHead {
+.modal .modalHead {
 	box-sizing: border-box;
 	height: 50px;
 	min-height: 50px;
 	max-height: 50px;
 	flex-shrink: 0;
-	margin: 0;
+	margin: -10px -10px 0;
 	background: var(--surface2);
+	border-radius: 0;
 }
 
 .modalBody {
@@ -34,26 +86,6 @@
 	flex: 1;
 }
 
-.radius-xl {
-	border-radius: var(--radius-2xl);
-}
-
-.pad-none {
-	padding: 0;
-}
-
-.pad-sm {
-	padding: var(--space-3);
-}
-
-.pad-md {
-	padding: var(--space-4);
-}
-
-.pad-lg {
-	padding: var(--space-5);
-}
-
 .header {
 	display: flex;
 	align-items: center;
@@ -63,12 +95,12 @@
 }
 
 .title {
-	font-size: var(--fs-lg);
+	font-size: var(--font-size-0-95-rem);
 	color: var(--text);
 }
 
 .body {
-	font-size: var(--fs-sm);
+	font-size: var(--font-size-0-75-rem);
 	color: var(--muted);
 }
 
@@ -79,39 +111,9 @@
 	margin-top: var(--space-4);
 }
 
-.mdStyle {
-	border-radius: 0.375rem;
-}
-
-.lgStyle {
-	border-radius: 0.5rem;
-}
-
-.baseLayout {
-	border-style: solid;
-	border-width: 1px;
-	border-color: var(--border);
-}
-
-.elementStyle2 {
-	background-color: var(--surface);
-}
-
-.elementStyle {
-	background-color: var(--surface2);
-}
-
-.elementStyle3 {
-	transition-property:
-		color, background-color, border-color, outline-color, text-decoration-color,
-		fill, stroke;
-	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-	transition-duration: 150ms;
-}
-
 @media (hover: hover) {
-	.elementStyle3:hover {
+	.interactive:hover {
 		border-color: var(--accent-border);
-		background-color: var(--surface2);
+		background: var(--surface2);
 	}
 }

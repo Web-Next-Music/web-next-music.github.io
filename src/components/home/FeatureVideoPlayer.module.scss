@@ -5,12 +5,12 @@
 	overflow: hidden;
 	width: min(100%, 720px);
 	flex-shrink: 0;
-	margin: 14px auto 0;
+	margin: 0 auto;
 	background:
 		radial-gradient(circle at 50% 35%, rgb(255 255 255 / 7%), transparent 55%),
 		#050506;
 	border: 1px solid var(--border);
-	border-radius: 12px;
+	border-radius: var(--radius-sm);
 	box-shadow: 0 14px 36px rgb(0 0 0 / 18%);
 
 	&::after {
@@ -118,8 +118,8 @@
 
 .time {
 	min-width: 34px;
-	font-size: 12px;
-	font-weight: 800;
+	font-size: var(--font-size-12-px);
+	font-weight: var(--font-weight-extrabold);
 	color: rgb(255 255 255 / 82%);
 	text-align: center;
 	font-variant-numeric: tabular-nums;
@@ -165,8 +165,8 @@
 	justify-content: center;
 	gap: 10px;
 	color: var(--muted);
-	font-size: 13px;
-	font-weight: 700;
+	font-size: var(--font-size-13-px);
+	font-weight: var(--font-weight-bold);
 
 	a {
 		color: var(--text);

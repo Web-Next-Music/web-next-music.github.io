@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { type Playlist } from "@/lib/supabase/playlists";
 import Modal from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
 import Input from "@/components/ui/Input";
 import IconButton from "@/components/ui/IconButton";
 import { cx } from "@/lib/cx";
@@ -95,21 +96,23 @@ export default function PlaylistActions({
 						void handleRename();
 					}}
 				>
-					<Input
-						ref={inputRef}
-						size="lg"
-						radius="lg"
-						className={styles.playlistRenameInput}
-						aria-label="Playlist name"
-						value={editName}
-						onChange={(e) => setEditName(e.target.value)}
-						autoFocus
-					/>
+					<Card radius="sm">
+						<Input
+							ref={inputRef}
+							size="lg"
+							radius="lg"
+							className={styles.playlistRenameInput}
+							aria-label="Playlist name"
+							value={editName}
+							onChange={(e) => setEditName(e.target.value)}
+							autoFocus
+						/>
+					</Card>
 					{renameError && <p role="alert">{renameError}</p>}
 					<div className={styles.bioBtnRow}>
 						<Button
 							type="submit"
-							variant="pill"
+							size="lg"
 							loading={renaming}
 							disabled={renaming || !editName.trim()}
 						>

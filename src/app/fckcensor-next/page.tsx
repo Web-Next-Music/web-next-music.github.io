@@ -2,6 +2,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FckCensorTabs from "@/components/fckcensor/FckCensorTabs";
 import FckCensorHero from "@/components/fckcensor/FckCensorHero";
+import Card from "@/components/ui/Card";
 import Image from "next/image";
 import { Suspense } from "react";
 import { Metadata } from "next";
@@ -18,7 +19,7 @@ export default function FckCensorPage() {
 			<Header />
 			<main className={styles.mainLayout}>
 				<FckCensorHero />
-				<div className={styles.creditsBlockLayout}>
+				<Card className={styles.creditsBlockLayout} padding="none" radius="sm">
 					<Image
 						src="https://avatars.githubusercontent.com/Hazzz895"
 						alt="Hazzz895"
@@ -41,7 +42,7 @@ export default function FckCensorPage() {
 							of the &quot;FckCensor&quot; script
 						</p>
 					</div>
-				</div>
+				</Card>
 				<Suspense fallback={<div />}>
 					<FckCensorTabs />
 				</Suspense>

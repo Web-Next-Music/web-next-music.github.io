@@ -18,6 +18,7 @@ import {
 } from "@/lib/track/trackStore";
 import { resolveTrackMeta } from "@/lib/profile/profileHelpers";
 import TrackRow from "@/components/common/TrackRow";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import styles from "./profile.module.scss";
 
@@ -92,12 +93,16 @@ export default function PlaylistTracks({
 
 	return (
 		<Card
+			radius="sm"
 			as="section"
 			variant="modal"
 			heading={
 				<span className={styles.privacyLabel}>
 					<ListMusic size={18} aria-hidden="true" />
 					<span>{detail?.playlist.name ?? "Playlist"}</span>
+					{detail && (
+						<span className={styles.sectionCount}>{detail.tracks.length}</span>
+					)}
 				</span>
 			}
 			className={styles.profileContentCard}
@@ -121,7 +126,6 @@ export default function PlaylistTracks({
 								}}
 							/>
 						)}
-						<span className={styles.sectionCount}>{detail.tracks.length}</span>
 					</div>
 				)
 			}

@@ -4,11 +4,50 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import ButtonLink from "@/components/ui/ButtonLink";
 import type { Stargazer } from "@/types/github";
 import { fetchStargazers } from "@/lib/github";
 import styles from "./StarsSection.module.scss";
 
 const PAGE_SIZE = 12;
+const MAX_VISIBLE_PAGES = 7;
+
+type PaginationItem = number | "start-ellipsis" | "end-ellipsis";
+
+function getPaginationItems(
+	totalPages: number,
+	currentPage: number,
+): PaginationItem[] {
+	if (totalPages <= MAX_VISIBLE_PAGES) {
+		return Array.from({ length: totalPages }, (_, index) => index + 1);
+	}
+
+	if (currentPage <= 4) {
+		return [1, 2, 3, 4, 5, "end-ellipsis", totalPages];
+	}
+
+	if (currentPage >= totalPages - 3) {
+		return [
+			1,
+			"start-ellipsis",
+			totalPages - 4,
+			totalPages - 3,
+			totalPages - 2,
+			totalPages - 1,
+			totalPages,
+		];
+	}
+
+	return [
+		1,
+		"start-ellipsis",
+		currentPage - 1,
+		currentPage,
+		currentPage + 1,
+		"end-ellipsis",
+		totalPages,
+	];
+}
 
 export default function StarsSection() {
 	const [stargazers, setStargazers] = useState<Stargazer[]>([]);
@@ -29,7 +68,6 @@ export default function StarsSection() {
 	return (
 		<section className={styles.sectionLayout}>
 			<div className={styles.sectionWrap}>
-				<div className={styles.sectionLabel}>COMMUNITY</div>
 				<div className={styles.sectionTitle}>Stargazers</div>
 				<p className={styles.sectionSub}>
 					{loading
@@ -54,7 +92,7 @@ export default function StarsSection() {
 					{!loading &&
 						pageItems.map((user) => {
 							return (
-								<a
+								<ButtonLink
 									key={user.login}
 									href={user.html_url}
 									target="_blank"
@@ -70,7 +108,7 @@ export default function StarsSection() {
 										loading="lazy"
 									/>
 									<div className={styles.name}>{user.login}</div>
-								</a>
+								</ButtonLink>
 							);
 						})}
 				</div>
@@ -82,37 +120,33 @@ export default function StarsSection() {
 							onClick={() => setPage((p) => Math.max(1, p - 1))}
 							disabled={page === 1}
 						>
-							<ChevronLeftIcon
-								width="16"
-								height="16"
-								viewBox="0 0 16 16"
-								fill="none"
-								xmlns="http://www.w3.org/2000/svg"
-							/>
+							<ChevronLeftIcon width="16" height="16" />
 						</button>
 
-						{Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-							<button
-								key={p}
-								className={`${styles.pageBtnLayout} ${p === page ? styles.pageBtnActiveLayout : ""}`}
-								onClick={() => setPage(p)}
-							>
-								{p}
-							</button>
-						))}
+						<div className={styles.pageNumbers}>
+							{getPaginationItems(totalPages, page).map((item) =>
+								typeof item === "number" ? (
+									<button
+										key={item}
+										className={`${styles.pageBtnLayout} ${item === page ? styles.pageBtnActiveLayout : ""}`}
+										onClick={() => setPage(item)}
+									>
+										{item}
+									</button>
+								) : (
+									<span key={item} className={styles.ellipsis}>
+										…
+									</span>
+								),
+							)}
+						</div>
 
 						<button
 							className={styles.pageBtnLayout}
 							onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
 							disabled={page === totalPages}
 						>
-							<ChevronRightIcon
-								width="16"
-								height="16"
-								viewBox="0 0 16 16"
-								fill="none"
-								xmlns="http://www.w3.org/2000/svg"
-							/>
+							<ChevronRightIcon width="16" height="16" />
 						</button>
 					</div>
 				)}

@@ -45,3 +45,4 @@ src/data
 /supabase/
 !/src/lib/supabase/
 !/src/lib/supabase/**
+.playwright-cli

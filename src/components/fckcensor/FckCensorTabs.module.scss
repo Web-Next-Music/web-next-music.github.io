@@ -49,25 +49,6 @@
 	margin-bottom: 16px;
 }
 
-.catalogRow:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 3px;
-}
-
-.catalogRow {
-	min-height: 58px;
-}
-
-.catalogLinkLabel {
-	flex-shrink: 0;
-	font-size: 12px;
-	color: var(--muted);
-
-	@include bp.mobile {
-		display: none;
-	}
-}
-
 .searchWrap {
 	margin-bottom: 12px;
 }
@@ -85,222 +66,17 @@
 	gap: 3px;
 }
 
-.trackRow {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	padding: 9px 14px;
-	border-radius: var(--radius-2xl);
-	border: 1px solid transparent;
-	transition: all 0.15s;
-	cursor: pointer;
-	text-decoration: none;
-	color: var(--text);
-
-	&:hover {
-		background: var(--surface);
-		border-color: var(--border);
-
-		.playBtn {
-			opacity: 1;
-		}
-
-		.addToPlaylistBtn {
-			opacity: 1;
-		}
-	}
-
-	&:active {
-		transform: scale(0.995);
-	}
-
-	@include bp.mobile {
-		gap: 10px;
-		padding: 8px 10px;
-	}
-}
-
-.num {
-	font-size: 12px;
-	font-weight: 700;
-	font-family: var(--font-base);
-	color: var(--muted);
-	width: 25px;
-	text-align: right;
-	flex-shrink: 0;
-
-	@include bp.mobile {
-		display: none;
-	}
-}
-
-.cover {
-	width: 40px;
-	height: 40px;
-	border-radius: var(--radius-xs);
-	object-fit: cover;
-	flex-shrink: 0;
-	border: 1px solid var(--border);
-}
-
-.coverPlaceholder {
-	width: 40px;
-	height: 40px;
-	border-radius: var(--radius-xs);
-	background: var(--surface2);
-	border: 1px solid var(--border);
-	flex-shrink: 0;
-}
-
-.legacyIcon {
-	width: 40px;
-	height: 40px;
-	border-radius: var(--radius-xs);
-	background: var(--surface2);
-	border: 1px solid var(--border);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-shrink: 0;
-}
-
-.info {
-	flex: 1;
-	min-width: 0;
-}
-
-.title {
-	font-size: 14px;
-	font-weight: 800;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-
-.artist {
-	font-size: 12px;
-	font-weight: 700;
-	color: var(--muted);
-	margin-top: 2px;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-
-.playBtn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 30px;
-	height: 30px;
-	border-radius: var(--radius-sm);
-	border: 1px solid var(--border);
-	background: var(--surface);
-	color: var(--muted);
-	cursor: pointer;
-	flex-shrink: 0;
-	opacity: 0;
-	transition:
-		opacity 0.15s,
-		background 0.15s,
-		color 0.15s,
-		border-color 0.15s;
-
-	&:hover {
-		background: var(--surface2);
-		color: var(--accent);
-		border-color: var(--accent);
-	}
-
-	@include bp.mobile {
-		opacity: 1;
-	}
-}
-
-.playBtnActive {
-	opacity: 1 !important;
-	color: var(--accent);
-	border-color: var(--accent);
-	background: var(--accent-surface);
-}
-
-.rowActions {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	flex-shrink: 0;
-}
-
-.addToPlaylistBtn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 30px;
-	height: 30px;
-	border-radius: var(--radius-sm);
-	border: 1px solid transparent;
-	background: none;
-	color: var(--muted);
-	cursor: pointer;
-	flex-shrink: 0;
-	opacity: 0;
-	transition:
-		opacity 0.15s,
-		background 0.15s,
-		color 0.15s,
-		border-color 0.15s;
-
-	&:hover {
-		background: var(--surface2);
-		color: var(--text);
-		border-color: var(--border);
-	}
-
-	@include bp.mobile {
-		opacity: 1;
-	}
-}
-
 .playlistMenuEmpty {
 	padding: 8px 12px;
-	font-size: 12px;
+	font-size: var(--font-size-12-px);
 	color: var(--muted);
-}
-
-.sentinel {
-	display: flex;
-	justify-content: center;
-	padding: 24px 0 8px;
-}
-
-.loadingDots {
-	display: flex;
-	gap: 6px;
-	align-items: center;
-
-	span {
-		width: 6px;
-		height: 6px;
-		border-radius: var(--radius-full);
-		background: var(--accent);
-		opacity: 0.4;
-		animation: nm-pulse-glow 1.2s ease-in-out infinite;
-
-		&:nth-child(2) {
-			animation-delay: 0.2s;
-		}
-
-		&:nth-child(3) {
-			animation-delay: 0.4s;
-		}
-	}
 }
 
 .empty {
 	padding: 40px 20px;
 	text-align: center;
 	color: var(--muted);
-	font-size: 14px;
+	font-size: var(--font-size-14-px);
 }
 
 .spacer {
@@ -314,10 +90,6 @@
 	right: 0;
 }
 
-.idFallback {
-	opacity: 0.45;
-}
-
 .skeletonRow {
 	opacity: 0.4;
 }
@@ -326,69 +98,9 @@
 	margin-top: 4px;
 }
 
-.addToPlaylistBtnLayout {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 1.875rem;
-	height: 1.875rem;
-	border-radius: var(--radius-sm);
-	border: 1px solid transparent;
-	background-image: none;
-	color: var(--muted);
-	cursor: pointer;
-	flex-shrink: 0;
-	opacity: 100%;
-	transition:
-		opacity 0.15s,
-		background 0.15s,
-		color 0.15s,
-		border-color 0.15s;
-}
-
-@media (hover: hover) {
-	.addToPlaylistBtnLayout:hover {
-		background: var(--surface2);
-		color: var(--text);
-		border-color: var(--border);
-	}
-}
-
-.playBtnLayout {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 1.875rem;
-	height: 1.875rem;
-	border-radius: var(--radius-sm);
-	border: 1px solid var(--border);
-	background: var(--surface);
-	color: var(--muted);
-	cursor: pointer;
-	flex-shrink: 0;
-	opacity: 100%;
-	transition:
-		opacity 0.15s,
-		background 0.15s,
-		color 0.15s,
-		border-color 0.15s;
-}
-
-@media (hover: hover) {
-	.playBtnLayout:hover {
-		background: var(--surface2);
-		color: var(--accent);
-		border-color: var(--accent);
-	}
-}
-
-.textStyle {
-	color: var(--fs-sm);
-}
-
 .numLayout {
-	font-size: 12px;
-	font-weight: 700;
+	font-size: var(--font-size-12-px);
+	font-weight: var(--font-weight-bold);
 	font-family: var(--font-base);
 	color: var(--muted);
 	width: 1.5625rem;
@@ -400,27 +112,6 @@
 	.numLayout {
 		display: none;
 	}
-}
-
-.coverLayout {
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: var(--radius-xs);
-	object-fit: cover;
-	flex-shrink: 0;
-	border: 1px solid var(--border);
-}
-
-.legacyIconLayout {
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: var(--radius-xs);
-	background: var(--surface2);
-	border: 1px solid var(--border);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-shrink: 0;
 }
 
 .trackRowLayout {
@@ -441,14 +132,6 @@
 		background: var(--surface);
 		border-color: var(--border);
 	}
-}
-
-.trackRowLayout:hover .playBtnLayout {
-	opacity: 100%;
-}
-
-.trackRowLayout:hover .addToPlaylistBtnLayout {
-	opacity: 100%;
 }
 
 .trackRowLayout:active {

@@ -2,155 +2,91 @@
 	width: 100%;
 }
 
-.pillLayout {
-	height: auto;
-	border-radius: 9999px;
-	background-color: var(--accent);
-	padding-inline: 1.75rem;
-	padding-block: 0.75rem;
-	font-size: 0.84rem;
-	color: var(--bg);
+.baseLayout {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg);
+	color: var(--text);
+	cursor: pointer;
+	font-family: var(--font-base);
+	font-weight: var(--font-weight-bold);
+	white-space: nowrap;
+	outline: none;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease,
+		color 150ms ease,
+		opacity 150ms ease;
 }
 
 @media (hover: hover) {
-	.pillLayout:hover:not(:disabled) {
-		opacity: 0.88;
+	.baseLayout:hover:not(:disabled) {
+		border-color: var(--accent);
+		background: var(--button-hover-bg);
+		color: var(--accent);
+	}
+}
+
+.baseLayout:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.baseLayout:focus-visible {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px var(--accent-surface);
+}
+
+.primaryStyle,
+.secondaryLayout,
+.ghostStyle,
+.pillLayout {
+	border-color: var(--border);
+	background: var(--bg);
+	color: var(--text);
+}
+
+.pillLayout {
+	border-radius: var(--radius-full);
+}
+
+.dangerLayout {
+	border-color: var(--danger-border);
+	background: var(--bg);
+	color: var(--danger);
+}
+
+@media (hover: hover) {
+	.dangerLayout:hover:not(:disabled) {
+		border-color: var(--danger);
+		background: var(--danger-surface);
+		color: var(--danger);
 	}
 }
 
 .size-smLayout {
 	height: 1.75rem;
 	padding-inline: 0.75rem;
-	font-size: var(--fs-xs);
+	font-size: var(--font-size-0-72-rem);
 }
 
 .size-mdLayout {
 	height: var(--control-h-md);
 	padding-inline: 1rem;
-	font-size: var(--fs-sm);
+	font-size: var(--font-size-0-8-rem);
 }
 
 .size-lgLayout {
 	height: var(--control-h-lg);
 	padding-inline: 1.5rem;
-	font-size: var(--fs-md);
+	font-size: var(--font-size-0-875-rem);
 }
 
-.primaryStyle {
-	background-color: var(--accent);
-	color: var(--bg);
-}
-
-@media (hover: hover) {
-	.primaryStyle:hover:not(:disabled) {
-		opacity: 0.88;
-	}
-}
-
-.secondaryLayout {
-	border-color: var(--border);
-	background-color: var(--surface);
-	color: var(--text);
-}
-
-@media (hover: hover) {
-	.secondaryLayout:hover:not(:disabled) {
-		border-color: var(--accent-border);
-		background-color: var(--surface2);
-	}
-}
-
-.ghostStyle {
-	border-color: transparent;
-	background-color: transparent;
-	color: var(--muted);
-}
-
-@media (hover: hover) {
-	.ghostStyle:hover:not(:disabled) {
-		background-color: var(--surface2);
-		color: var(--text);
-	}
-}
-
-.dangerLayout {
-	border-color: var(--danger-border);
-	background-color: var(--danger-surface);
-	color: var(--danger);
-}
-
-@media (hover: hover) {
-	.dangerLayout:hover:not(:disabled) {
-		border-color: var(--danger-border-strong);
-		background-color: var(--danger-hover);
-	}
-}
-
-.baseLayout {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.5rem;
-	border-radius: var(--radius-md);
-	border-style: solid;
-	border-width: 1px;
-	cursor: pointer;
-	font-family: var(--font-base);
-	font-weight: 700;
-	white-space: nowrap;
-	outline-style: none;
-	transition-property: background, border-color, color, opacity;
-	transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-	transition-duration: 150ms;
-}
-
-.baseLayout:where(:not(.secondaryLayout):not(.dangerLayout)) {
-	border-color: transparent;
-}
-
-.baseLayout:disabled {
-	cursor: not-allowed;
-	opacity: 50%;
-}
-
-.baseLayout:focus-visible {
-	border-color: var(--accent-border-strong);
-	box-shadow: 0 0 0 3px var(--accent-surface);
-}
-
-:global([role="dialog"]) .baseLayout {
-	height: 30px;
-	padding: 0 10px;
-	border-radius: 8px;
-	font-size: 12px;
-}
-
-:global([role="dialog"]) .primaryStyle,
-:global([role="dialog"]) .pillLayout {
-	border-color: var(--accent-border);
-	background-color: var(--accent-surface);
-	color: var(--accent);
-}
-
-@media (hover: hover) {
-	:global([role="dialog"]) .primaryStyle:hover:not(:disabled),
-	:global([role="dialog"]) .pillLayout:hover:not(:disabled) {
-		border-color: var(--accent-border-strong);
-		background-color: var(--accent-surface-hover);
-		opacity: 1;
-	}
-
-	:global([role="dialog"]) .secondaryLayout:hover:not(:disabled) {
-		border-color: var(--accent-border);
-		background-color: var(--accent-surface);
-		color: var(--accent);
-	}
-}
-
-.elementStyle {
-	flex-shrink: 0;
-}
-
+.elementStyle,
 .iconLayout {
 	display: inline-flex;
 	flex-shrink: 0;

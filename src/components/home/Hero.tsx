@@ -7,7 +7,9 @@ import Image from "next/image";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
 import { ChevronRightIcon } from "@/components/icons";
+import Button from "@/components/ui/Button";
 import Modal from "@/components/ui/Modal";
+import QuoteBlock from "@/components/ui/QuoteBlock";
 import FeatureVideoPlayer from "./FeatureVideoPlayer";
 import DownloadButtons from "./DownloadButtons";
 
@@ -17,7 +19,10 @@ interface Feature {
 	videos: string[];
 }
 
-const VIDEO_MARKER_PATTERN = /(<div data-feature-video="\d+"><\/div>)/;
+const FEATURE_CONTENT_PATTERN =
+	/(<div data-feature-video="\d+"><\/div>|<blockquote(?:\s[^>]*)?>[\s\S]*?<\/blockquote>)/;
+const FEATURE_QUOTE_PATTERN =
+	/^<blockquote(?:\s[^>]*)?>([\s\S]*)<\/blockquote>$/;
 
 export default function Hero() {
 	const [features, setFeatures] = useState<Feature[]>([]);
@@ -138,18 +143,18 @@ export default function Hero() {
 					<h2 className={styles.featuresTitle}>Feature&apos;s</h2>
 					<div className={styles.featuresContent}>
 						{features.map((feature) => (
-							<button
+							<Button
 								key={feature.title}
-								type="button"
+								variant="secondary"
 								className={styles.featureCard}
 								onClick={() => setSelectedFeature(feature)}
 							>
-								<span>{feature.title}</span>
+								<span className={styles.featureLabel}>{feature.title}</span>
 								<ChevronRightIcon
 									className={styles.featureArrow}
 									aria-hidden="true"
 								/>
-							</button>
+							</Button>
 						))}
 					</div>
 				</div>
@@ -163,7 +168,7 @@ export default function Hero() {
 			>
 				{selectedFeature &&
 					selectedFeature.content
-						.split(VIDEO_MARKER_PATTERN)
+						.split(FEATURE_CONTENT_PATTERN)
 						.map((part, index) => {
 							const videoIndex = part.match(
 								/^<div data-feature-video="(\d+)"><\/div>$/,
@@ -176,7 +181,16 @@ export default function Hero() {
 									/>
 								);
 							}
-							if (!part) return null;
+							const quoteContent = part.match(FEATURE_QUOTE_PATTERN)?.[1];
+							if (quoteContent !== undefined) {
+								return (
+									<QuoteBlock
+										key={`${selectedFeature.title}-quote-${index}`}
+										dangerouslySetInnerHTML={{ __html: quoteContent }}
+									/>
+								);
+							}
+							if (!part.trim()) return null;
 							return (
 								<div
 									key={`${selectedFeature.title}-content-${index}`}

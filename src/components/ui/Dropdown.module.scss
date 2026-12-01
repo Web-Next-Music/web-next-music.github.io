@@ -19,7 +19,7 @@
 	min-width: 180px;
 	background: var(--surface);
 	border: 1px solid var(--border);
-	border-radius: 10px;
+	border-radius: var(--radius-sm);
 	padding: 6px;
 	z-index: 100;
 	animation: dropIn 0.15s ease;
@@ -44,8 +44,8 @@
 	border: 1px solid transparent;
 	border-radius: 7px;
 	padding: 8px 12px;
-	font-size: 13px;
-	font-weight: 700;
+	font-size: var(--font-size-13-px);
+	font-weight: var(--font-weight-bold);
 	text-decoration: none;
 	background: none;
 	cursor: pointer;
@@ -68,13 +68,13 @@
 	&:hover {
 		color: var(--danger);
 		background: var(--danger-surface);
-		border-color: transparent;
+		border-color: var(--danger-border);
 	}
 }
 
 .header {
-	font-size: 14px;
-	font-weight: 800;
+	font-size: var(--font-size-14-px);
+	font-weight: var(--font-weight-extrabold);
 	color: var(--muted);
 	padding: 4px 8px 8px;
 	border-bottom: 1px solid var(--border);

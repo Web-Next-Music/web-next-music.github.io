@@ -24,7 +24,7 @@
 	border-width: 1px;
 	padding: 0px;
 	font-family: var(--font-base);
-	font-weight: 700;
+	font-weight: var(--font-weight-bold);
 	outline-style: none;
 	transition-property: background, border-color, color, opacity;
 	transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
@@ -62,6 +62,7 @@
 
 @media (hover: hover) {
 	.ghostStyle:hover:not(:disabled) {
+		border-color: var(--accent-border);
 		background-color: var(--surface2);
 		color: var(--text);
 	}
@@ -75,6 +76,7 @@
 
 @media (hover: hover) {
 	.surfaceLayout:hover:not(:disabled) {
+		border-color: var(--accent-border);
 		background-color: var(--surface2);
 		color: var(--text);
 	}
@@ -88,7 +90,7 @@
 
 @media (hover: hover) {
 	.dangerStyle:hover:not(:disabled) {
-		background-color: var(--danger-surface);
+		background-color: var(--surface2);
 		color: var(--danger);
 	}
 }

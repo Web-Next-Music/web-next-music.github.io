@@ -24,6 +24,7 @@ import {
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Modal from "@/components/ui/Modal";
+import QuoteBlock from "@/components/ui/QuoteBlock";
 import styles from "./AccountConnections.module.scss";
 
 type PendingTransfer = NonNullable<
@@ -204,6 +205,7 @@ export default function AccountConnections({
 	return (
 		<>
 			<Card
+				radius="sm"
 				as="section"
 				variant="modal"
 				heading={
@@ -215,10 +217,10 @@ export default function AccountConnections({
 				className={styles.card}
 				aria-busy={locked}
 			>
-				<blockquote className={styles.description}>
+				<QuoteBlock>
 					Connect your accounts to sign in with any of these services. Verified
 					connections appear on your public profile.
-				</blockquote>
+				</QuoteBlock>
 				<div className={styles.services}>
 					{AUTH_SERVICES.map(({ provider, name }) => {
 						const account = accounts.find((item) => item.provider === provider);

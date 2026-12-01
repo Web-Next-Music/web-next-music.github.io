@@ -4,7 +4,7 @@ import styles from "./Header.module.scss";
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { headerIconSources } from "@/components/icons";
 import AuthButton from "@/components/common/AuthButton";
 import Dropdown from "@/components/ui/Dropdown";
@@ -34,6 +34,7 @@ export default function Header({
 	];
 
 	const pathname = usePathname();
+	const router = useRouter();
 	const [open, setOpen] = useState(false);
 	const [useGtaviLogo, setUseGtaviLogo] = useState(false);
 	const [condemnedMode, setCondemnedMode] = useState<boolean>(
@@ -63,7 +64,7 @@ export default function Header({
 						type="button"
 						className={styles.logoLayout}
 						disabled={isHiddenMode}
-						onClick={() => window.location.assign("/")}
+						onClick={() => router.push("/")}
 					>
 						<div className={styles.logoLayout}>
 							<div

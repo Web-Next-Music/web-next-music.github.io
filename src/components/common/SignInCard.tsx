@@ -1,7 +1,9 @@
 "use client";
 
-import { CloseIcon, ServiceIcon } from "@/components/icons";
+import { CloseIcon } from "@/components/icons";
 import { AUTH_SERVICES, type AccountProvider } from "@/lib/auth/accountLinks";
+import Card from "@/components/ui/Card";
+import ServiceButton from "@/components/common/ServiceButton";
 import styles from "./SignInCard.module.scss";
 
 interface Props {
@@ -27,7 +29,7 @@ export default function SignInCard({
 		: AUTH_SERVICES.filter((service) => service.provider === "github");
 
 	return (
-		<div className={styles.cardLayout}>
+		<Card className={styles.cardLayout} padding="none" radius="3xl">
 			<div className={styles.artwork} aria-hidden="true" />
 			{onClose && (
 				<button
@@ -49,9 +51,12 @@ export default function SignInCard({
 								? loadingProvider === service.provider
 								: service.provider === "github");
 						return (
-							<button
+							<ServiceButton
 								key={service.provider}
-								type="button"
+								provider={service.provider}
+								name={
+									redirecting ? "Redirecting…" : `Continue with ${service.name}`
+								}
 								className={styles.githubBtnLayout}
 								onClick={() =>
 									onProviderSignIn
@@ -59,19 +64,8 @@ export default function SignInCard({
 										: onSignIn()
 								}
 								disabled={busy}
-								aria-busy={redirecting}
-							>
-								<ServiceIcon
-									provider={service.provider}
-									width={17}
-									height={17}
-								/>
-								<span className={styles.providerLabel}>
-									{redirecting
-										? "Redirecting…"
-										: `Continue with ${service.name}`}
-								</span>
-							</button>
+								busy={redirecting}
+							/>
 						);
 					})}
 					{error && (
@@ -81,6 +75,6 @@ export default function SignInCard({
 					)}
 				</div>
 			</div>
-		</div>
+		</Card>
 	);
 }

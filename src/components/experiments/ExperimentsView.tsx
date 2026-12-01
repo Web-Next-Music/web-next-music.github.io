@@ -223,8 +223,6 @@ export default function ExperimentsView({ experiments, fetchedAt }: Props) {
 			<div ref={rightRef} className={styles.rightLayout}>
 				<div className={styles.toolbarLayout}>
 					<SearchInput
-						radius="pill"
-						size="sm"
 						placeholder="Search experiments…"
 						value={query}
 						onChange={(e) => setQuery(e.target.value)}

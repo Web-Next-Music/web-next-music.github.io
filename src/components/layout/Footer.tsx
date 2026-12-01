@@ -102,7 +102,7 @@ export default function Footer({
 				<div className={styles.contentLayout}>
 					<div className={styles.elementStyle}>
 						<div className={styles.brand}>
-							{isHiddenMode ? "UGC Share" : "Next Music"}
+							{isHiddenMode ? "UGC SHARE" : "NEXT MUSIC"}
 						</div>
 						<p className={styles.copy}>
 							{isHiddenMode
@@ -155,9 +155,6 @@ export default function Footer({
 						>
 							{isDark}
 						</span>
-					</span>
-					<span className={styles.toggleLabelLayout}>
-						{isDark ? "Dark" : "Light"}
 					</span>
 				</button>
 

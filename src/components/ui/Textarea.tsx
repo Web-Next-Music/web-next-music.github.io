@@ -106,7 +106,7 @@ export default function Textarea({
 			ref={setRef}
 			aria-invalid={invalid || rest["aria-invalid"] || undefined}
 			onChange={handleChange}
-			style={{ scrollbarWidth: "thin", ...style }}
+			style={style}
 			className={cx(
 				styles.textareaLayout,
 				invalid && styles.invalidLayout,

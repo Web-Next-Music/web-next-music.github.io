@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 
-import { useState } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import TrackLink from "./TrackLink";
 import {
 	Loader as LoaderIcon,
 	Pause as PauseIcon,
 	Play as PlayIcon,
-	X as XIcon,
+	TrashIcon,
 	Music as MusicIcon,
 } from "@/components/icons";
 import { usePlayer } from "@/lib/miniplayer/context";
@@ -48,7 +48,7 @@ function PlayBtn({
 	dbMeta,
 }: {
 	trackId: string;
-	title?: string;
+	title: string;
 	artist?: string;
 	cover?: string;
 	dbMeta?: TrackLikeMeta;
@@ -125,13 +125,20 @@ function PlayBtn({
 export interface TrackRowProps {
 	trackId: string;
 	index: number;
-	title: string;
-	artist?: string;
+	title: ReactNode;
+	artist?: ReactNode;
+	titleText?: string;
+	artistText?: string;
 	cover?: string;
 	dbMeta?: TrackLikeMeta;
 	playlists?: Playlist[];
 	showLike?: boolean;
+	showPlay?: boolean;
 	onRemove?: (e: React.MouseEvent) => void;
+	href?: string;
+	external?: boolean;
+	className?: string;
+	style?: CSSProperties;
 }
 
 export default function TrackRow({
@@ -139,88 +146,123 @@ export default function TrackRow({
 	index,
 	title,
 	artist,
+	titleText,
+	artistText,
 	cover,
 	dbMeta,
 	playlists,
 	showLike,
+	showPlay = true,
 	onRemove,
+	href,
+	external = false,
+	className,
+	style,
 }: TrackRowProps) {
 	const player = usePlayer();
 	const isThis =
 		player?.nowPlaying?.id === trackId || player?.nowPlaying?.url === trackId;
-	const href = buildHref(trackId, dbMeta);
+	const linkHref = href ?? buildHref(trackId, dbMeta);
+	const displayTitle =
+		titleText ?? (typeof title === "string" ? title : "Unknown");
+	const displayArtist =
+		artistText ?? (typeof artist === "string" ? artist : undefined);
+	const hasActions = Boolean(playlists || showLike || onRemove || showPlay);
+	const trackContent = (
+		<>
+			<span className={styles.num}>{index + 1}</span>
+			<div className={styles.cover}>
+				{cover ? (
+					<Image
+						src={cover}
+						alt=""
+						width={40}
+						height={40}
+						className={styles.coverImg}
+						loading="lazy"
+					/>
+				) : (
+					<div className={styles.coverPlaceholder}>
+						<MusicIcon size={14} color="var(--muted)" />
+					</div>
+				)}
+			</div>
+			<div className={styles.info}>
+				<span className={styles.title}>{title}</span>
+				{artist && <span className={styles.artist}>{artist}</span>}
+			</div>
+		</>
+	);
 
 	return (
-		<div className={cx(styles.rowLayout, isThis && styles.rowActive)}>
-			<TrackLink href={href} className={styles.trackLinkLayout}>
-				<span className={styles.num}>{index + 1}</span>
-				<div className={styles.coverLayout}>
-					{cover ? (
-						<Image
-							src={cover}
-							alt=""
-							width={40}
-							height={40}
-							className={styles.coverImgLayout}
-							loading="lazy"
+		<div
+			className={cx(styles.row, isThis && styles.rowActive, className)}
+			style={style}
+		>
+			{external ? (
+				<a
+					href={linkHref}
+					target="_blank"
+					rel="noopener noreferrer"
+					className={styles.trackLinkLayout}
+				>
+					{trackContent}
+				</a>
+			) : (
+				<TrackLink href={linkHref} className={styles.trackLinkLayout}>
+					{trackContent}
+				</TrackLink>
+			)}
+			{hasActions && (
+				<div
+					className={styles.actions}
+					onClick={(e) => {
+						e.preventDefault();
+						e.stopPropagation();
+					}}
+				>
+					{playlists && (
+						<AddToPlaylistMenu trackId={trackId} playlists={playlists} />
+					)}
+					{showLike && (
+						<LikeButton
+							compact
+							target={{
+								type: "track",
+								trackId,
+								meta: {
+									title: displayTitle,
+									artist: displayArtist,
+									cover,
+									mp3_url: dbMeta?.mp3_url,
+								},
+							}}
 						/>
-					) : (
-						<div className={styles.coverPlaceholderLayout}>
-							<MusicIcon size={14} color="var(--muted)" />
-						</div>
+					)}
+					{onRemove && (
+						<IconButton
+							label="Remove"
+							variant="danger"
+							onClick={(e) => {
+								e.preventDefault();
+								e.stopPropagation();
+								onRemove(e);
+							}}
+						>
+							<TrashIcon size={14} />
+						</IconButton>
+					)}
+					{showPlay && (
+						<PlayBtn
+							trackId={trackId}
+							title={displayTitle}
+							artist={displayArtist}
+							cover={cover}
+							dbMeta={dbMeta}
+						/>
 					)}
 				</div>
-				<div className={styles.info}>
-					<span className={styles.title}>{title}</span>
-					{artist && <span className={styles.artist}>{artist}</span>}
-				</div>
-			</TrackLink>
-			<div
-				className={styles.actionsLayout}
-				onClick={(e) => {
-					e.preventDefault();
-					e.stopPropagation();
-				}}
-			>
-				{playlists && (
-					<AddToPlaylistMenu trackId={trackId} playlists={playlists} />
-				)}
-				{showLike && (
-					<LikeButton
-						compact
-						target={{
-							type: "track",
-							trackId,
-							meta: {
-								title,
-								artist,
-								cover,
-								mp3_url: dbMeta?.mp3_url,
-							},
-						}}
-					/>
-				)}
-				{onRemove && (
-					<IconButton
-						label="Remove"
-						variant="danger"
-						onClick={(e) => {
-							e.preventDefault();
-							e.stopPropagation();
-							onRemove(e);
-						}}
-					>
-						<XIcon size={12} />
-					</IconButton>
-				)}
-				<PlayBtn
-					trackId={trackId}
-					title={title}
-					artist={artist}
-					cover={cover}
-					dbMeta={dbMeta}
-				/>
-			</div>
+			)}
 		</div>
 	);
 }

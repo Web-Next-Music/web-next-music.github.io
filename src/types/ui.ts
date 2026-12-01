@@ -38,11 +38,6 @@ export interface PlayBtnProps {
 	track: NowPlaying;
 }
 
-export interface SearchBarProps {
-	value: string;
-	onChange: (v: string) => void;
-}
-
 export interface LegacyListProps {
 	tracks: LegacyTrack[];
 	query: string;

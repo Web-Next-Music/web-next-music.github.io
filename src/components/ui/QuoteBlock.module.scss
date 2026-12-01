@@ -1,0 +1,27 @@
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.quote {
+	position: relative;
+	margin: 0;
+	padding: var(--space-2) var(--space-4);
+	background: color-mix(in srgb, var(--text) 4%, transparent);
+	border-radius: var(--radius-sm);
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: var(--font-size-14-px);
+	font-weight: var(--font-weight-medium);
+	line-height: 1.8;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: var(--space-2) auto var(--space-2) 0;
+		width: 3px;
+		background: var(--border);
+		border-radius: var(--radius-pill);
+	}
+}

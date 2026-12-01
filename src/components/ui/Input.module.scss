@@ -16,19 +16,19 @@
 .size-smLayout {
 	height: 1.75rem;
 	padding-inline: 0.75rem;
-	font-size: var(--fs-xs);
+	font-size: var(--font-size-0-68-rem);
 }
 
 .size-mdLayout {
 	height: var(--control-h-md);
 	padding-inline: 0.75rem;
-	font-size: var(--fs-sm);
+	font-size: var(--font-size-0-75-rem);
 }
 
 .size-lgLayout {
 	height: var(--control-h-lg);
 	padding-inline: 1rem;
-	font-size: var(--fs-md);
+	font-size: var(--font-size-0-82-rem);
 }
 
 .smStyle {
@@ -88,7 +88,8 @@
 	border-color: var(--border);
 	background-color: var(--surface);
 	font-family: var(--font-base);
-	font-weight: 700;
+	font-weight: var(--font-weight-bold);
+	font-size: var(--font-size-13-px);
 	color: var(--text);
 	transition-property:
 		color, background-color, border-color, outline-color, text-decoration-color,

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { CardShellProps } from "@/types/ui";
+import Card from "@/components/ui/Card";
 import styles from "./AppPreview.module.scss";
 
 const STATIC_CARDS = [
@@ -44,8 +45,10 @@ function CardShell({
 	timeRow,
 }: CardShellProps) {
 	return (
-		<div
+		<Card
 			className={`${styles.cardLayout} ${live ? styles.cardLive : ""}`}
+			padding="none"
+			radius="lg"
 			style={{ "--delay": `${delay}s` } as React.CSSProperties}
 		>
 			<div className={styles.cardHeader}>
@@ -60,7 +63,7 @@ function CardShell({
 					<div className={styles.timeRowLayout}>{timeRow}</div>
 				</div>
 			</div>
-		</div>
+		</Card>
 	);
 }
 

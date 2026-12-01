@@ -8,7 +8,7 @@
 	background: none;
 	color: var(--muted);
 	font-family: var(--font-base);
-	font-size: 12px;
+	font-size: var(--font-size-12-px);
 	cursor: pointer;
 	transition: color 0.15s;
 
@@ -33,7 +33,7 @@
 }
 
 .count {
-	font-size: 12px;
+	font-size: var(--font-size-12-px);
 	font-variant-numeric: tabular-nums;
 	min-width: 8px;
 	text-align: left;
@@ -67,24 +67,28 @@
 	align-items: center;
 	gap: 0.3125rem;
 	padding: 6px 12px;
-	border: none;
+	border: 1px solid transparent;
 	border-radius: var(--radius-sm);
-	background-image: none;
+	background-color: transparent;
 	color: var(--muted);
 	font-family: var(--font-base);
-	font-size: 12px;
+	font-size: var(--font-size-12-px);
 	cursor: pointer;
-	transition: color 0.15s;
+	transition-property: background-color, border-color, color;
+	transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+	transition-duration: 150ms;
 }
 
-.btnLayout:hover:not(:disabled) {
-	color: var(--accent);
-	background-image: none;
+@media (hover: hover) {
+	.btnLayout:hover:not(:disabled) {
+		border-color: var(--accent-border);
+		background-color: var(--surface2);
+		color: var(--text);
+	}
 }
 
 .btnLayout.liked {
 	color: var(--accent);
-	background-image: none;
 }
 
 .btnLayout:disabled {
@@ -94,5 +98,4 @@
 
 .btnLayout.elementStyle {
 	color: var(--accent);
-	background-image: none;
 }

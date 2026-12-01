@@ -8,6 +8,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import LikeButton from "@/components/common/LikeButton";
 import Button from "@/components/ui/Button";
+import ButtonLink from "@/components/ui/ButtonLink";
+import Card from "@/components/ui/Card";
 import Modal from "@/components/ui/Modal";
 import { usePlayer } from "@/lib/miniplayer";
 import {
@@ -475,7 +477,6 @@ function TrackPageContent({
 					<span />
 					<span />
 				</div>
-				<p className={styles.loadingText}>Loading track…</p>
 			</div>
 		);
 	}
@@ -533,7 +534,7 @@ function TrackPageContent({
 				<div
 					className={`${styles.trackGrid} ${!showLyrics ? styles.singleColumnGrid : ""}`}
 				>
-					<div className={styles.trackCard}>
+					<Card className={styles.trackCard} padding="lg" radius="sm">
 						<div className={styles.cover}>
 							{displayTrack?.cover ? (
 								<Image
@@ -623,7 +624,7 @@ function TrackPageContent({
 
 						<div className={styles.trackActions}>
 							{directUrl && !id && !isExclusive && (
-								<button
+								<Button
 									onClick={async () => {
 										setIsDownloading(true);
 										try {
@@ -640,42 +641,42 @@ function TrackPageContent({
 										}
 									}}
 									disabled={isDownloading}
-									className={styles.trackAction}
+									fullWidth
 								>
 									<DownloadTrackIcon size={15} />
 
 									{isDownloading ? "Downloading..." : "Download"}
-								</button>
+								</Button>
 							)}
 
 							{directUrl && !id && (
-								<button onClick={handleCopyKey} className={styles.trackAction}>
+								<Button onClick={handleCopyKey} fullWidth>
 									<ClipboardIcon size={15} />
 
 									{copyKeyFeedback === "copied" ? "Copied!" : "Copy key"}
-								</button>
+								</Button>
 							)}
 
 							{displayTrack?.yandexUrl && (
-								<a
+								<ButtonLink
 									href={displayTrack?.yandexUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									className={styles.trackAction}
+									fullWidth
 								>
 									<ExternalLinkIcon size={14} />
 									Yandex Music
-								</a>
+								</ButtonLink>
 							)}
 
 							{lyricsLoading}
 
 							{lyrics !== null && !hasLyrics && !lyricsLoading}
 						</div>
-					</div>
+					</Card>
 
 					{showLyrics && (
-						<div className={styles.lyricsPanel}>
+						<Card className={styles.lyricsPanel} padding="none" radius="sm">
 							<div className={styles.lyricsHeader}>
 								<span className={styles.lyricsStatus}>
 									{lyricsLoading ? (
@@ -783,7 +784,7 @@ function TrackPageContent({
 									<p>No lyrics found for this track.</p>
 								</div>
 							)}
-						</div>
+						</Card>
 					)}
 				</div>
 			</div>

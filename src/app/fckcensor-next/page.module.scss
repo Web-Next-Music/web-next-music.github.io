@@ -10,14 +10,11 @@
 	display: flex;
 	align-items: flex-start;
 	gap: 20px;
-	background: var(--surface);
-	border-radius: var(--radius-2xl);
 	padding: 20px 20px 56px 20px;
 	margin-bottom: 10px;
 	position: relative;
 	overflow: hidden;
 	height: 170px;
-	border: 1px solid var(--border);
 }
 
 .fckCensorIcon {
@@ -33,15 +30,15 @@
 }
 
 .fckCensorTitle {
-	font-size: 20px;
-	font-weight: 800;
+	font-size: var(--font-size-20-px);
+	font-weight: var(--font-weight-extrabold);
 	letter-spacing: -0.5px;
 	margin-bottom: 8px;
 	font-family: var(--font-heading-large);
 }
 
 .fckCensorDesc {
-	font-size: 16px;
+	font-size: var(--font-size-16-px);
 	color: var(--muted);
 	line-height: 1.6;
 	max-width: 700px;
@@ -60,8 +57,8 @@
 	position: absolute;
 	bottom: 20px;
 	left: 20px;
-	font-size: 14px;
-	font-weight: 700;
+	font-size: var(--font-size-14-px);
+	font-weight: var(--font-weight-bold);
 	font-style: italic;
 	color: var(--muted);
 }
@@ -74,58 +71,31 @@
 .fckCensorBtn {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	width: 115px;
 	gap: 8px;
 	flex-shrink: 0;
-	background: var(--surface2);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-sm);
-	padding: 10px 18px;
-	font-size: 14px;
-	font-weight: 700;
-	color: var(--text);
-	transition: all 0.2s;
 	white-space: nowrap;
-
-	&:hover {
-		background: var(--accent-surface);
-		border-color: var(--accent);
-		color: var(--accent);
-	}
 }
 
 .webBadge {
 	position: absolute;
 	top: 12px;
-	right: 14px;
+	right: 12px;
 	display: inline-flex;
 	align-items: center;
 	gap: 5px;
 	padding: 3px 10px;
 	border-radius: var(--radius-3xl);
-	font-size: 11px;
-	font-weight: 700;
+	font-size: var(--font-size-12-px);
+	font-weight: var(--font-weight-extrabold);
 	letter-spacing: 0.3px;
-	background: var(--accent-surface);
-	border: 1px solid var(--accent-border);
-	color: var(--accent);
+	background: var(--text);
+	color: var(--bg);
 
 	@include bp.mobile {
 		display: none;
 	}
-}
-
-.creditsBlock {
-	display: flex;
-	align-items: flex-start;
-	gap: 20px;
-	background: var(--surface);
-	border-radius: var(--radius-2xl);
-	padding: 20px;
-	margin-bottom: 20px;
-	position: relative;
-	overflow: hidden;
-	border: 1px solid var(--border);
 }
 
 .creditsAvatar {
@@ -136,37 +106,6 @@
 	flex-shrink: 0;
 	margin-top: 2px;
 	object-fit: cover;
-}
-
-.creditsInfo {
-	flex: 1;
-	min-width: 0;
-}
-
-.creditsName {
-	font-size: 20px;
-	font-weight: 800;
-	letter-spacing: -0.3px;
-	margin-bottom: 6px;
-	font-family: var(--font-heading-large);
-}
-
-.creditsDesc {
-	font-size: 16px;
-	color: var(--muted);
-	line-height: 1.6;
-	max-width: 700px;
-}
-
-.creditsLink {
-	color: var(--accent);
-	text-decoration: none;
-	font-weight: 700;
-	transition: color 0.15s;
-
-	&:hover {
-		color: var(--accent2);
-	}
 }
 
 @include bp.mobile {
@@ -194,11 +133,11 @@
 	}
 
 	.fckCensorTitle {
-		font-size: 18px;
+		font-size: var(--font-size-18-px);
 	}
 
 	.fckCensorDesc {
-		font-size: 13px;
+		font-size: var(--font-size-13-px);
 	}
 
 	.fckCensorVersion {
@@ -221,27 +160,6 @@
 	.fckCensorBtn {
 		flex: 1;
 		justify-content: center;
-		font-size: 12px;
-		padding: 9px 14px;
-	}
-
-	.creditsBlock {
-		flex-direction: row;
-		align-items: flex-start;
-		padding: 16px;
-		gap: 12px;
-	}
-
-	.creditsInfo {
-		flex: 1;
-	}
-
-	.creditsName {
-		font-size: 18px;
-	}
-
-	.creditsDesc {
-		font-size: 13px;
 	}
 }
 
@@ -261,13 +179,10 @@
 	display: flex;
 	align-items: flex-start;
 	gap: 1.25rem;
-	background: var(--surface);
-	border-radius: 1rem;
 	padding: 1.25rem;
 	margin-bottom: 1.25rem;
 	position: relative;
 	overflow: hidden;
-	border: 1px solid var(--border);
 }
 
 @media (max-width: 640px) {
@@ -291,8 +206,8 @@
 }
 
 .creditsNameLayout {
-	font-size: 20px;
-	font-weight: 800;
+	font-size: var(--font-size-20-px);
+	font-weight: var(--font-weight-extrabold);
 	letter-spacing: -0.3px;
 	margin-bottom: 0.375rem;
 	font-family: var(--font-heading-large);
@@ -300,12 +215,12 @@
 
 @media (max-width: 640px) {
 	.creditsNameLayout {
-		font-size: 18px;
+		font-size: var(--font-size-18-px);
 	}
 }
 
 .fckCensorDescLayout {
-	font-size: 16px;
+	font-size: var(--font-size-16-px);
 	color: var(--muted);
 	line-height: 1.6;
 	max-width: 43.75rem;
@@ -313,14 +228,14 @@
 
 @media (max-width: 640px) {
 	.fckCensorDescLayout {
-		font-size: 13px;
+		font-size: var(--font-size-13-px);
 	}
 }
 
 .creditsLinkLayout {
 	color: var(--accent);
 	text-decoration-line: none;
-	font-weight: 700;
+	font-weight: var(--font-weight-bold);
 	transition: color 0.15s;
 }
 

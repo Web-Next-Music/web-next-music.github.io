@@ -17,6 +17,7 @@ import { getPreferredAvatarUrl } from "@/lib/auth/accountLinks";
 import { syncGithubStar } from "@/lib/supabase/publicProfile";
 import { cx } from "@/lib/cx";
 import Dropdown from "@/components/ui/Dropdown";
+import Button from "@/components/ui/Button";
 import dropdownStyles from "@/components/ui/Dropdown.module.scss";
 
 import styles from "./AuthButton.module.scss";
@@ -49,9 +50,9 @@ export default function AuthButton() {
 
 	if (!user) {
 		return (
-			<button className={styles.signInBtnLayout} onClick={openAuthModal}>
+			<Button onClick={openAuthModal}>
 				Sign In
-			</button>
+			</Button>
 		);
 	}
 

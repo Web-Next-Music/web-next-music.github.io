@@ -8,8 +8,8 @@
 	background: transparent;
 	color: var(--muted);
 	font-family: var(--font-heading-large);
-	font-size: 15px;
-	font-weight: 800;
+	font-size: var(--font-size-15-px);
+	font-weight: var(--font-weight-extrabold);
 	text-decoration: none;
 	white-space: nowrap;
 	cursor: pointer;
@@ -30,6 +30,6 @@
 }
 
 .count {
-	font-size: 12px;
+	font-size: var(--font-size-12-px);
 	font-variant-numeric: tabular-nums;
 }

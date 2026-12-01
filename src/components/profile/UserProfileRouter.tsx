@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import NotFoundView from "@/components/not-found/NotFoundView";
+import LoadingDots from "@/components/ui/LoadingDots";
 import TrackPageClient from "@/components/track/TrackPageClient";
 import ProfilePageClient from "./ProfilePageClient";
 
@@ -17,18 +18,6 @@ function ProfileShell({ children }: { children: React.ReactNode }) {
 			<main>{children}</main>
 			<Footer />
 		</>
-	);
-}
-
-function LoadingDots() {
-	return (
-		<div className={styles.centered}>
-			<div className={styles.loadingDots}>
-				<span />
-				<span />
-				<span />
-			</div>
-		</div>
 	);
 }
 
@@ -46,7 +35,9 @@ export default function UserProfileRouter() {
 	if (!mounted) {
 		return (
 			<ProfileShell>
-				<LoadingDots />
+				<div className={styles.centered}>
+					<LoadingDots />
+				</div>
 			</ProfileShell>
 		);
 	}

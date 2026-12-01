@@ -13,6 +13,7 @@ import {
 import { decodeTrackKey } from "@/lib/track/trackKey";
 import { resolveTrackMeta } from "@/lib/profile/profileHelpers";
 import TrackRow from "@/components/common/TrackRow";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import styles from "./profile.module.scss";
 
@@ -30,23 +31,20 @@ export default function PublicLikedTracks({ userId }: { userId: string }) {
 	const metadata = new Map(tracks.map((track) => [track.track_id, track]));
 	return (
 		<Card
+			radius="sm"
 			as="section"
 			variant="modal"
 			heading={
 				<span className={styles.privacyLabel}>
 					<Heart size={18} aria-hidden="true" />
 					<span>Liked Tracks</span>
+					{!loading && !error && tracks.length > 0 && (
+						<span className={styles.sectionCount}>{tracks.length}</span>
+					)}
 				</span>
 			}
 			className={styles.profileContentCard}
 			aria-busy={loading}
-			headerActions={
-				!loading &&
-				!error &&
-				tracks.length > 0 && (
-					<span className={styles.sectionCount}>{tracks.length}</span>
-				)
-			}
 		>
 			{loading ? (
 				<div className={styles.loadingSmall}>Loading…</div>

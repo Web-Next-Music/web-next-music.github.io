@@ -45,8 +45,8 @@
 
 	h1 {
 		font-family: var(--font-heading-large);
-		font-size: 2rem;
-		font-weight: 800;
+		font-size: var(--font-size-2-rem);
+		font-weight: var(--font-weight-extrabold);
 		letter-spacing: -0.03em;
 		line-height: 1;
 	}
@@ -54,7 +54,7 @@
 
 .countBadge {
 	font-family: var(--font-base);
-	font-size: 0.62rem;
+	font-size: var(--font-size-0-62-rem);
 	padding: 3px 9px;
 	border-radius: var(--radius-3xl);
 	background: var(--accent-surface);
@@ -66,8 +66,8 @@
 
 .heroSub {
 	font-family: var(--font-base);
-	font-weight: 700;
-	font-size: 13px;
+	font-weight: var(--font-weight-bold);
+	font-size: var(--font-size-13-px);
 	color: var(--muted);
 	line-height: 1.6;
 }
@@ -84,21 +84,21 @@
 	align-items: center;
 	justify-content: space-between;
 	font-family: var(--font-base);
-	font-size: 12px;
-	font-weight: 700;
+	font-size: var(--font-size-12-px);
+	font-weight: var(--font-weight-bold);
 }
 
 .platformStatLabel {
 	color: var(--muted);
-	font-weight: 800;
-	font-size: 13px;
+	font-weight: var(--font-weight-extrabold);
+	font-size: var(--font-size-13-px);
 }
 
 .platformStatCount {
 	color: var(--text);
 	font-variant-numeric: tabular-nums;
-	font-weight: 800;
-	font-size: 13px;
+	font-weight: var(--font-weight-extrabold);
+	font-size: var(--font-size-13-px);
 }
 
 .fetchInfo {
@@ -110,18 +110,18 @@
 
 .fetchLabel {
 	font-family: var(--font-base);
-	font-size: 11px;
+	font-size: var(--font-size-11-px);
 	letter-spacing: 0.1em;
-	font-weight: 800;
-	font-size: 12px;
+	font-weight: var(--font-weight-extrabold);
+	font-size: var(--font-size-12-px);
 	text-transform: uppercase;
 	color: var(--muted);
 }
 
 .fetchTime {
 	font-family: var(--font-base);
-	font-size: 12px;
-	font-weight: 800;
+	font-size: var(--font-size-12-px);
+	font-weight: var(--font-weight-extrabold);
 	color: var(--text);
 }
 
@@ -148,6 +148,7 @@
 .searchWrap {
 	flex: 1;
 	max-width: 400px;
+	border-radius: var(--radius-sm);
 }
 
 .toolbarRight {
@@ -160,7 +161,7 @@
 
 .resultCount {
 	font-family: var(--font-base);
-	font-size: 0.62rem;
+	font-size: var(--font-size-0-62-rem);
 	color: var(--muted);
 	white-space: nowrap;
 }
@@ -193,8 +194,8 @@
 	width: 100%;
 	height: 30px;
 	font-family: var(--font-base);
-	font-size: 12px;
-	font-weight: 700;
+	font-size: var(--font-size-12-px);
+	font-weight: var(--font-weight-bold);
 	color: var(--text);
 	background: var(--surface);
 	border: 1px solid var(--border);
@@ -254,7 +255,7 @@
 
 .empty {
 	font-family: var(--font-base);
-	font-size: 0.78rem;
+	font-size: var(--font-size-0-78-rem);
 	color: var(--muted);
 	padding: 48px 0;
 	text-align: center;
@@ -291,8 +292,8 @@
 	width: 100%;
 	height: 1.875rem;
 	font-family: var(--font-base);
-	font-size: 12px;
-	font-weight: 700;
+	font-size: var(--font-size-12-px);
+	font-weight: var(--font-weight-bold);
 	color: var(--text);
 	background: var(--surface);
 	border: 1px solid var(--border);
@@ -399,8 +400,8 @@
 
 .heroTitleLayout h1 {
 	font-family: var(--font-heading-large);
-	font-size: 2rem;
-	font-weight: 800;
+	font-size: var(--font-size-2-rem);
+	font-weight: var(--font-weight-extrabold);
 	letter-spacing: -0.03em;
 	line-height: 1;
 }
@@ -410,8 +411,8 @@
 	align-items: center;
 	justify-content: space-between;
 	font-family: var(--font-base);
-	font-size: 12px;
-	font-weight: 700;
+	font-size: var(--font-size-12-px);
+	font-weight: var(--font-weight-bold);
 }
 
 .rightLayout {

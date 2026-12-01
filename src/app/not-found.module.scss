@@ -15,8 +15,8 @@
 }
 
 .code {
-	font-size: 120px;
-	font-weight: 700;
+	font-size: var(--font-size-120-px);
+	font-weight: var(--font-weight-bold);
 	letter-spacing: -6px;
 	line-height: 1;
 	background: var(--accent);
@@ -28,15 +28,15 @@
 }
 
 .title {
-	font-size: 28px;
-	font-weight: 700;
+	font-size: var(--font-size-28-px);
+	font-weight: var(--font-weight-bold);
 	letter-spacing: -0.5px;
 	margin-bottom: 12px;
 }
 
 .desc {
-	font-size: 15px;
-	font-weight: 700;
+	font-size: var(--font-size-15-px);
+	font-weight: var(--font-weight-bold);
 	color: var(--muted);
 	line-height: 1.7;
 	max-width: 400px;
@@ -54,18 +54,16 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	background: var(--accent-surface);
-	border: 1px solid var(--accent-border-strong);
-	color: var(--accent);
+	background: #fff;
+	color: #000;
 	border-radius: var(--radius-md);
 	padding: 12px 22px;
-	font-size: 14px;
-	font-weight: 700;
+	font-size: var(--font-size-15-px);
+	font-weight: var(--font-weight-bold);
 	font-family: var(--font-base);
 	transition: all 0.2s;
 
 	&:hover {
-		background: var(--accent-surface-hover);
-		border-color: var(--accent-border-strong);
+		background: var(--accent);
 	}
 }

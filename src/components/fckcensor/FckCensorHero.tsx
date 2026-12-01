@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { GitHubIcon, ScriptIcon } from "@/components/icons";
+import ButtonLink from "@/components/ui/ButtonLink";
+import Card from "@/components/ui/Card";
 import styles from "@/app/fckcensor-next/page.module.scss";
 
 const FCKCENSOR_REPO = "Web-Next-Music/FckCensor-Next";
@@ -57,7 +59,7 @@ export default function FckCensorHero() {
 	}, []);
 
 	return (
-		<div className={styles.fckCensorHero}>
+		<Card className={styles.fckCensorHero} padding="none" radius="sm">
 			<Image
 				className={styles.fckCensorIcon}
 				src="https://raw.githubusercontent.com/Web-Next-Music/FckCensor-Next/refs/heads/main/src/icon.webp"
@@ -73,7 +75,7 @@ export default function FckCensorHero() {
 				</p>
 			</div>
 			<div className={styles.fckCensorActions}>
-				<a
+				<ButtonLink
 					href="https://github.com/Web-Next-Music/FckCensor-Next/"
 					target="_blank"
 					rel="noopener noreferrer"
@@ -81,8 +83,8 @@ export default function FckCensorHero() {
 				>
 					<GitHubIcon />
 					GitHub
-				</a>
-				<a
+				</ButtonLink>
+				<ButtonLink
 					href={userJsUrl ?? RELEASES_URL}
 					target="_blank"
 					rel="noopener noreferrer"
@@ -91,10 +93,10 @@ export default function FckCensorHero() {
 				>
 					<ScriptIcon width={17} height={15} />
 					Install
-				</a>
+				</ButtonLink>
 			</div>
 			{tag && <span className={styles.fckCensorVersion}>latest: {tag}</span>}
 			<span className={styles.webBadge}>Now available for web</span>
-		</div>
+		</Card>
 	);
 }

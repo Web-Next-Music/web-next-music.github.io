@@ -72,6 +72,7 @@ export default function ProfileSettings({
 	return (
 		<div className={styles.profileSettingsStack}>
 			<Card
+				radius="sm"
 				as="section"
 				variant="modal"
 				heading={

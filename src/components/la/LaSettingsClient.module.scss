@@ -34,8 +34,8 @@
 	align-items: center;
 	gap: 6px;
 	font-family: var(--font-base);
-	font-size: 0.72rem;
-	font-weight: 700;
+	font-size: var(--font-size-0-72-rem);
+	font-weight: var(--font-weight-bold);
 	color: var(--muted);
 	background: var(--surface);
 	border: 1px solid var(--border);
@@ -46,8 +46,8 @@
 }
 
 .title {
-	font-weight: 800;
-	font-size: 1.7rem;
+	font-weight: var(--font-weight-extrabold);
+	font-size: var(--font-size-1-7-rem);
 	letter-spacing: -0.02em;
 	line-height: 1.15;
 	margin: 0 0 6px;
@@ -58,7 +58,7 @@
 	display: inline-flex;
 	align-items: center;
 	font-family: var(--font-base);
-	font-size: 0.82rem;
+	font-size: var(--font-size-0-82-rem);
 	color: var(--muted);
 	letter-spacing: 0.01em;
 }
@@ -66,21 +66,7 @@
 .card {
 	display: flex;
 	flex-direction: column;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-2xl);
-	padding: var(--space-5);
 	gap: var(--space-5);
-}
-
-.notice {
-	font-family: var(--font-base);
-	font-size: 0.78rem;
-	color: var(--muted);
-	background: var(--surface2, var(--surface));
-	border: 1px solid var(--border);
-	border-radius: var(--radius-lg);
-	padding: 16px 18px;
 }
 
 .confirmBlock {
@@ -97,17 +83,10 @@
 	border-top: 1px solid var(--border);
 }
 
-.section {
-	background: var(--surface2, var(--surface));
-	border: 1px solid var(--border);
-	border-radius: var(--radius-lg);
-	padding: var(--space-5);
-}
-
 .sectionTitle {
 	font-family: var(--font-base);
-	font-size: 1.05rem;
-	font-weight: 800;
+	font-size: var(--font-size-1-05-rem);
+	font-weight: var(--font-weight-extrabold);
 	color: var(--text, inherit);
 	letter-spacing: -0.01em;
 	margin-bottom: 18px;
@@ -130,8 +109,8 @@
 
 .label {
 	font-family: var(--font-base);
-	font-size: 0.72rem;
-	font-weight: 700;
+	font-size: var(--font-size-0-72-rem);
+	font-weight: var(--font-weight-bold);
 	color: var(--muted);
 	text-transform: uppercase;
 	letter-spacing: 0.03em;
@@ -140,13 +119,13 @@
 .input {
 	background: var(--surface2, var(--surface));
 	height: var(--control-h-lg);
-	font-size: 0.84rem;
+	font-size: var(--font-size-0-84-rem);
 }
 
 .textarea {
 	background: var(--surface2, var(--surface));
 	min-height: 76px;
-	font-size: 0.84rem;
+	font-size: var(--font-size-0-84-rem);
 	line-height: 1.5;
 }
 
@@ -180,19 +159,17 @@
 
 .status {
 	font-family: var(--font-base);
-	font-size: 0.75rem;
+	font-size: var(--font-size-0-75-rem);
 	color: var(--muted);
 }
 
 .statusOk {
 	@extend .status;
 	color: var(--accent);
-	font-weight: 700;
+	font-weight: var(--font-weight-bold);
 }
 
 .skeletonCard {
-	background: var(--surface);
-	border: 1px solid var(--border);
 	height: 180px;
 }
 
@@ -216,19 +193,9 @@
 
 .noticeLayout {
 	font-family: var(--font-base);
-	font-size: 0.78rem;
+	font-size: var(--font-size-0-78-rem);
 	color: var(--muted);
-	background: var(--surface2, var(--surface));
-	border: 1px solid var(--border);
-	border-radius: 0.5rem;
 	padding: 16px 18px;
-}
-
-.sectionLayout {
-	background: var(--surface2, var(--surface));
-	border: 1px solid var(--border);
-	border-radius: 0.5rem;
-	padding: var(--space-5);
 }
 
 .fieldLayout {
@@ -257,12 +224,12 @@
 
 .textStyle {
 	font-family: var(--font-base);
-	font-size: 0.75rem;
+	font-size: var(--font-size-0-75-rem);
 	color: var(--muted);
 }
 
 .statusOkLayout {
 	composes: status;
 	color: var(--accent);
-	font-weight: 700;
+	font-weight: var(--font-weight-bold);
 }

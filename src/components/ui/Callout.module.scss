@@ -72,14 +72,14 @@
 
 .title {
 	font-family: var(--font-base);
-	font-weight: 700;
-	font-size: 0.86rem;
+	font-weight: var(--font-weight-bold);
+	font-size: var(--font-size-0-86-rem);
 	color: var(--tone-color);
 }
 
 .text {
 	font-family: var(--font-base);
-	font-size: var(--fs-sm);
+	font-size: var(--font-size-0-75-rem);
 	line-height: 1.55;
 	color: var(--muted);
 
@@ -96,8 +96,8 @@
 	color: var(--tone-color);
 	cursor: pointer;
 	font-family: var(--font-base);
-	font-size: 0.72rem;
-	font-weight: 700;
+	font-size: var(--font-size-0-72-rem);
+	font-weight: var(--font-weight-bold);
 	transition: background var(--dur-base) var(--ease-out);
 
 	&:hover {
