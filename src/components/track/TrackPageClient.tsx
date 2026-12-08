@@ -25,7 +25,6 @@ import {
 } from "@/lib/track/trackKey";
 import { fetchLyrics, type LrcResult } from "@/lib/track/lyrics";
 import {
-	ArrowLeft as ArrowLeftIcon,
 	Music as MusicNoteIcon,
 	Pause as PauseIcon,
 	Play as PlayIcon,
@@ -522,15 +521,6 @@ function TrackPageContent({
 			<div
 				className={`${styles.trackLayout} ${!showLyrics ? styles.centeredLayout : ""}`}
 			>
-				<button
-					className={styles.backIconButton}
-					onClick={() => router.back()}
-					style={{
-						display: isHiddenMode ? "none" : "auto",
-					}}
-				>
-					<ArrowLeftIcon />
-				</button>
 				<div
 					className={`${styles.trackGrid} ${!showLyrics ? styles.singleColumnGrid : ""}`}
 				>
@@ -838,7 +828,7 @@ export default function TrackPage({
 
 	return (
 		<>
-			<Header isHiddenMode={isHiddenMode} />
+			<Header isHiddenMode={isHiddenMode} backPage={!isHiddenMode} />
 			<main>
 				<Suspense fallback={<div>Loading...</div>}>
 					<TrackPageContent

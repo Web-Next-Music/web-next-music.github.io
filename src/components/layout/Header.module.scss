@@ -58,6 +58,15 @@
 	background-color: var(--surface);
 }
 
+.backPageArrow {
+	flex-shrink: 0;
+	font-family: "Lucky Star";
+	font-size: 2rem;
+	font-weight: var(--font-weight-bold);
+	line-height: 1;
+	color: var(--text);
+}
+
 .navWrap {
 	display: flex;
 	flex-direction: row;

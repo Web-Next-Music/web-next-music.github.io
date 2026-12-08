@@ -16,8 +16,10 @@ const JUNE = 5;
 
 export default function Header({
 	isHiddenMode = false,
+	backPage = false,
 }: {
 	isHiddenMode?: boolean;
+	backPage?: boolean;
 }) {
 	const NAV_LINKS = [
 		...(isHiddenMode
@@ -64,19 +66,31 @@ export default function Header({
 						type="button"
 						className={styles.logoLayout}
 						disabled={isHiddenMode}
-						onClick={() => router.push("/")}
+						onClick={() => (backPage ? router.back() : router.push("/"))}
+						aria-label={backPage ? "Back to previous page" : "Next Music home"}
 					>
-						<div className={styles.logoLayout}>
-							<div
-								className={styles.logoImg}
-								style={{
-									backgroundImage: `url("${isHiddenMode ? headerIconSources.ugcShare : condemnedMode ? headerIconSources.condemned : useGtaviLogo ? headerIconSources.gtavi : headerIconSources.default}")`,
-								}}
-							/>
-						</div>
-						<div className={styles.logoText}>
-							{isHiddenMode ? "UGC Share" : "Next Music"}
-						</div>
+						{backPage ? (
+							<>
+								<span className={styles.backPageArrow} aria-hidden="true">
+									&lt;-
+								</span>
+								<span className={styles.logoText}>BACK</span>
+							</>
+						) : (
+							<>
+								<div className={styles.logoLayout}>
+									<div
+										className={styles.logoImg}
+										style={{
+											backgroundImage: `url("${isHiddenMode ? headerIconSources.ugcShare : condemnedMode ? headerIconSources.condemned : useGtaviLogo ? headerIconSources.gtavi : headerIconSources.default}")`,
+										}}
+									/>
+								</div>
+								<div className={styles.logoText}>
+									{isHiddenMode ? "UGC Share" : "Next Music"}
+								</div>
+							</>
+						)}
 					</button>
 
 					<div className={styles.navWrap}>

@@ -101,7 +101,7 @@
 @media (width < 720px) {
 	.page {
 		padding-inline: 0.3125rem;
-		padding-top: 1.5625rem;
+		padding-bottom: 0.9375rem;
 		padding-bottom: 0.9375rem;
 	}
 }
@@ -122,40 +122,6 @@
 
 .centeredLayout {
 	justify-content: center;
-}
-
-.backIconButton {
-	margin-top: 0px;
-	display: flex;
-	width: 2rem;
-	height: 2rem;
-	flex-shrink: 0;
-	align-items: center;
-	justify-content: center;
-	align-self: flex-start;
-	border-radius: var(--radius-sm);
-	border-style: solid;
-	border-width: 1px;
-	border-color: var(--border);
-	background-color: var(--surface);
-	color: var(--muted);
-	transition-property: color, border-color, background;
-	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-	transition-duration: 150ms;
-}
-
-@media (hover: hover) {
-	.backIconButton:hover {
-		border-color: var(--accent);
-		background-color: var(--surface2);
-		color: var(--text);
-	}
-}
-
-@media (width < 720px) {
-	.backIconButton {
-		margin-bottom: 0.9375rem;
-	}
 }
 
 .trackGrid {
