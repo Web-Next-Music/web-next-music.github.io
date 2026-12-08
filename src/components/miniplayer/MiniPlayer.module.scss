@@ -68,6 +68,21 @@
 	padding: 0 20px;
 }
 
+.trackControlsLayout {
+	display: contents;
+}
+
+.timelineLayout {
+	display: contents;
+}
+
+.rightControlsLayout {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	flex-shrink: 0;
+}
+
 @media (max-width: 900px) {
 	.innerLayout {
 		padding: 0 10px;
@@ -343,7 +358,74 @@
 }
 
 @media (max-width: 640px) {
-	.elementStyle {
+	.bar {
+		height: auto;
+		min-height: 84px;
+	}
+
+	.innerLayout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: 1fr 1fr;
+		gap: 0.25rem 0.5rem;
+		padding: 8px 10px;
+	}
+
+	.trackControlsLayout {
+		display: flex;
+		min-width: 0;
+		grid-row: 1;
+		grid-column: 1;
+		align-items: center;
+	}
+
+	.leftLayout {
+		min-width: 0;
+		flex: 1;
+	}
+
+	.leftClickableLayout {
+		min-width: 0;
+		flex: 0 1 auto;
+	}
+
+	.infoLayout {
+		display: flex;
+		width: auto;
+		max-width: 12rem;
+		margin-right: 0;
+	}
+
+	.title,
+	.artist {
+		max-width: 100%;
+	}
+
+	.likeBtnLayout {
+		flex-shrink: 0;
+	}
+
+	.timelineLayout {
+		display: flex;
+		min-width: 0;
+		grid-row: 2;
+		grid-column: 1 / -1;
+		align-items: center;
+		gap: 0.375rem;
+	}
+
+	.timelineLayout .progressRangeLayout {
+		min-width: 0;
+	}
+
+	.rightControlsLayout {
+		grid-row: 1;
+		grid-column: 2;
+		gap: 0.375rem;
+	}
+
+	.rightControlsLayout .elementStyle,
+	.volumeSliderWrapLayout {
 		display: none;
 	}
 }
