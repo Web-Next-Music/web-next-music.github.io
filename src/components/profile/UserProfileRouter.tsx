@@ -6,7 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import NotFoundView from "@/components/not-found/NotFoundView";
 import LoadingDots from "@/components/ui/LoadingDots";
-import TrackPageClient from "@/components/track/TrackPageClient";
+
 import ProfilePageClient from "./ProfilePageClient";
 
 import styles from "./profile.module.scss";
@@ -40,11 +40,6 @@ export default function UserProfileRouter() {
 				</div>
 			</ProfileShell>
 		);
-	}
-
-	const trackMatch = pathname?.match(/^\/track\/([^/]+)\/?$/);
-	if (trackMatch) {
-		return <TrackPageClient idOverride={decodeURIComponent(trackMatch[1])} />;
 	}
 
 	const uuid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";

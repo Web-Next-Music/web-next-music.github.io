@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 import { useEffect, useState, useRef, useCallback, Suspense } from "react";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import LikeButton from "@/components/common/LikeButton";
@@ -106,22 +106,9 @@ async function handleDownload(
 	URL.revokeObjectURL(objectUrl);
 }
 
-function TrackPageContent({
-	isHiddenMode,
-	idOverride,
-}: {
-	isHiddenMode: boolean;
-	idOverride?: string;
-}) {
+function TrackPageContent({ isHiddenMode }: { isHiddenMode: boolean }) {
 	const searchParams = useSearchParams();
-	const pathname = usePathname();
-
-	const resolvedId =
-		idOverride ??
-		searchParams.get("id") ??
-		pathname?.match(/^\/track\/([^/]+)\/?$/)?.[1] ??
-		"";
-	const id = resolvedId;
+	const id = searchParams.get("id") ?? "";
 	const rawKey = searchParams.get("key") ?? "";
 	const isExclusive = rawKey.endsWith("-e");
 	const keyParam = isExclusive ? rawKey.slice(0, -2) : rawKey;
@@ -136,12 +123,6 @@ function TrackPageContent({
 	const paramToken = keyData?.token ?? searchParams.get("token") ?? "";
 
 	const router = useRouter();
-
-	useEffect(() => {
-		if (!id || idOverride || rawKey || directUrl) return;
-		if (pathname !== "/track") return;
-		router.replace(`/track/${id}`);
-	}, [directUrl, id, idOverride, pathname, rawKey, router]);
 
 	const [storeReady, setStoreReady] = useState(() => getStoreSnapshot().loaded);
 	const track = storeReady && id ? findTrackById(id) : null;
@@ -812,9 +793,7 @@ function TrackPageContent({
 	);
 }
 
-export default function TrackPage({
-	idOverride,
-}: { idOverride?: string } = {}) {
+export default function TrackPage() {
 	const searchParams = useSearchParams();
 
 	const keyToken = (() => {
@@ -831,10 +810,7 @@ export default function TrackPage({
 			<Header isHiddenMode={isHiddenMode} backPage={!isHiddenMode} />
 			<main>
 				<Suspense fallback={<div>Loading...</div>}>
-					<TrackPageContent
-						isHiddenMode={isHiddenMode}
-						idOverride={idOverride}
-					/>
+					<TrackPageContent isHiddenMode={isHiddenMode} />
 				</Suspense>
 			</main>
 			<Footer isHiddenMode={isHiddenMode} />
