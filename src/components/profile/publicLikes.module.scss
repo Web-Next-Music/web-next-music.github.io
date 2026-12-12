@@ -54,3 +54,13 @@
 		}
 	}
 }
+
+@media (max-width: 640px) {
+	.tabs button span {
+		display: none;
+	}
+
+	.tabs button {
+		justify-content: center;
+	}
+}

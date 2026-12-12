@@ -336,7 +336,7 @@ export default function PublicProfileClient({
 										onClick={() => openTab("bio")}
 									>
 										<UserRound size={16} aria-hidden="true" />
-										Bio
+										<span>Bio</span>
 									</button>
 									{showLikes && (
 										<button
@@ -355,7 +355,7 @@ export default function PublicProfileClient({
 														: "none"
 												}
 											/>
-											Liked tracks
+											<span>Liked tracks</span>
 										</button>
 									)}
 									{showPlaylists && (
@@ -367,7 +367,7 @@ export default function PublicProfileClient({
 											onClick={() => openTab("playlists")}
 										>
 											<ListMusic size={16} aria-hidden="true" />
-											Playlists
+											<span>Playlists</span>
 										</button>
 									)}
 								</Card>
@@ -444,7 +444,12 @@ export default function PublicProfileClient({
 							className={`${styles.pinnedSection} ${styles.profileRightColumn}`}
 						>
 							{showPlaylists && (
-								<Card radius="sm" as="section" variant="modal" heading="Pinned Playlists">
+								<Card
+									radius="sm"
+									as="section"
+									variant="modal"
+									heading="Pinned Playlists"
+								>
 									{playlists.length === 0 ? (
 										<div className={styles.empty}>No pinned playlists</div>
 									) : (
